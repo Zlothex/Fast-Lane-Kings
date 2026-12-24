@@ -21,14 +21,23 @@ const C=4,FR=72;const W=Math.ceil((EX.x1-EX.x0)/C)+1,Hh=Math.ceil((EX.z1-EX.z0)/
 for(const r of roads)for(let i=0;i<=r.N;i+=1){const x=r.X[i],z=r.Z[i],a=Math.max(0,Math.floor((x-FR-EX.x0)/C)),b=Math.min(W-1,Math.ceil((x+FR-EX.x0)/C)),c=Math.max(0,Math.floor((z-FR-EX.z0)/C)),d=Math.min(Hh-1,Math.ceil((z+FR-EX.z0)/C));for(let v=c;v<=d;v++){const dz=EX.z0+v*C-z;for(let u=a;u<=b;u++){const dx=EX.x0+u*C-x,e=Math.sqrt(dx*dx+dz*dz),k=v*W+u;if(e<DF[k]){DF[k]=e;DR[k]=r.i;DI[k]=i}}}}
 export function near(x,z){const u=Math.round((x-EX.x0)/C),v=Math.round((z-EX.z0)/C);if(u<0||v<0||u>=W||v>=Hh)return{d:FR,r:null};const k=v*W+u;if(DR[k]<0)return{d:FR,r:null};const r=roads[DR[k]],i0=DI[k];let b=1e9,bs=0,bo=0;for(let j=-3;j<3;j++){let i=i0+j;if(r.c)i=((i%r.N)+r.N)%r.N;else if(i<0||i>=r.N)continue;const ax=r.X[i],az=r.Z[i],ex=r.X[i+1]-ax,ez=r.Z[i+1]-az,l=ex*ex+ez*ez,t=clamp(((x-ax)*ex+(z-az)*ez)/l),qx=x-ax-ex*t,qz=z-az-ez*t,d=Math.hypot(qx,qz);if(d<b){b=d;bs=(i+t)*r.ds;bo=ex*qz-ez*qx>0?1:-1}}return{d:b,r,s:bs,o:bo*b}}
 export function distAt(x,z){const u=(x-EX.x0)/C,v=(z-EX.z0)/C,i=Math.floor(u),j=Math.floor(v);if(i<0||j<0||i>=W-1||j>=Hh-1)return FR;const a=u-i,b=v-j,k=j*W+i;return lerp(lerp(DF[k],DF[k+1],a),lerp(DF[k+W],DF[k+W+1],a),b)}
+// ---- su yolları ve köprüler ----
+// y: [x,y] harita birimi, w: su yarı genişliği (m)
+const RIV=[{w:26,p:[[241,50],[234,66],[228,82],[224,100],[222,118],[221,136],[222,154],[220,170],[216,184],[213,198],[211,214],[210,236]]},{w:22,p:[[48,44],[70,56],[92,67],[103,74]]}].map(r=>{const P=r.p.map(q=>m2(...q)),n=P.length,o=[];let L=0;for(let i=0;i<n-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(n-1,i+2)];for(let k=0;k<24;k++)o.push([cr(a[0],b[0],c[0],d[0],k/24),cr(a[1],b[1],c[1],d[1],k/24)])}o.push(P[n-1]);return{w:r.w,p:o,n:o.length}});
+// suya uzaklık: [mesafe, genişlik, boydaki yer 0-1]
+export function riverD(X,Z){let b=1e9,w=1,u=0;for(const R of RIV){const p=R.p;for(let i=0;i<R.n-1;i+=1){const ax=p[i][0],az=p[i][1],dx=X-ax,dz=Z-az;if(dx*dx+dz*dz>62500)continue;const ex=p[i+1][0]-ax,ez=p[i+1][1]-az,t=clamp((dx*ex+dz*ez)/(ex*ex+ez*ez)),d=Math.hypot(dx-ex*t,dz-ez*t);const q=(i+t)/(R.n-1),wd=R===RIV[0]?R.w+46*sst(.68,.86,q):R.w*(1-sst(.55,1,q)*.8);if(d-wd<b-w){b=d;w=wd;u=R===RIV[0]?q:1-q}}}return[b,w,u]}
 // ---- bölgeler ve yükseklik ----
 const cw_=(x,y)=>{const dx=Math.max(97-x,0,x-208),dy=Math.max(95-y,0,y-179);return 1-sst(0,9,Math.hypot(dx,dy))};
 export function weights(X,Z){const x=X/U+OX,y=Z/U+OY,c=cw_(x,y),m=sst(196,244,x)*sst(112,84,y)*(1-c),d=sst(205,238,x)*sst(100,124,y)*(1-c)*(1-m);return[Math.max(0,1-c-m-d),c,m,d]}
 export const PAD=[];
-export function baseH(X,Z){const x=X/U+OX,y=Z/U+OY,c=cw_(x,y),mw=sst(188,282,x)*sst(112,44,y),dw=sst(205,300,x)*sst(100,150,y);let h=7.5+2.6*Math.sin(X*.0043+1)*Math.cos(Z*.0051)+mw*34+dw*7;h=lerp(h,8,c);const sh=57+7*Math.sin(y*.07)+3*Math.sin(y*.21);const sea=Math.max(sst(sh,sh-13,x),sst(211+3*Math.sin(x*.09),224,y)*(1-sst(210,260,x)*.0));return lerp(h,-13,sea)}
+export function baseH(X,Z){const x=X/U+OX,y=Z/U+OY,c=cw_(x,y),mw=sst(188,282,x)*sst(112,44,y),dw=sst(205,300,x)*sst(100,150,y);let h=7.5+2.6*Math.sin(X*.0043+1)*Math.cos(Z*.0051)+mw*34+dw*7+8*Math.exp(-((X-172)**2+(Z-667)**2)/32000);h=lerp(h,8,c);const sh=57+7*Math.sin(y*.07)+3*Math.sin(y*.21);const sea=Math.max(sst(sh,sh-13,x),sst(211+3*Math.sin(x*.09),224,y)*(1-sst(210,260,x)*.0));return lerp(h,-13,sea)}
 export function padD(X,Z){let d=1e9;for(const p of PAD){const c=Math.cos(p.yaw),s=Math.sin(p.yaw),dx=X-p.x,dz=Z-p.z,a=Math.abs(dx*c-dz*s)-p.w/2,b=Math.abs(dx*s+dz*c)-p.d/2;d=Math.min(d,Math.hypot(Math.max(a,0),Math.max(b,0)))}return d}
-export function landH(X,Z,mesh){let d=distAt(X,Z);const b=baseH(X,Z);const p=padD(X,Z)+7;d=Math.min(d,Math.max(p,0));if(d<8.4)return mesh?b-(d<7.6&&p>7.01?.28:.05):b;const w=weights(X,Z),k=sst(8.6,17,d),f=sst(16,FR,d),x=X/U+OX,y=Z/U+OY;const edge=Math.max(sst(12,-4,y),sst(374,392,x)*sst(196,176,y));let h=b;
- if(b>0){const n=fbm(X*.0105+31,Z*.0105+17,5),q=fbm(X*.05+3,Z*.05+7,3);h+=w[0]*(k*q*1.6+f*30*n*n*sst(.0,14,b+6))+w[2]*(k*q*3+f*(12+190*n*n))+w[3]*(k*(q*2.6-.4)+f*(()=>{const m=fbm(X*.0068+40,Z*.0068,4);return sst(.50,.555,m)*(20+12*q)+sst(.60,.64,m)*18})())+edge*(30+120*n)}return h}
+const carve=(X,Z,h)=>{const[d,w,u]=riverD(X,Z);if(d>w+30)return h;const top=sst(.0,.10,u);return lerp(h,Math.min(h,-6.5),sst(w+15,w-4,d)*top)};
+export function landH(X,Z,mesh){return carve(X,Z,landR(X,Z,mesh))}
+// tünel tepesi: yolun iki yanını yükseltir
+export const TUN=[];const tunH=(X,Z)=>{let o=0;for(const t of TUN){const n=t.p.length-1;if(Math.abs(X-t.p[n>>1][0])>260||Math.abs(Z-t.p[n>>1][1])>260)continue;let b=1e9,k=0;for(let i=0;i<=n;i++){const d=Math.hypot(X-t.p[i][0],Z-t.p[i][1]);if(d<b){b=d;k=i}}let e=1;if(k===0||k===n){const q=t.p[k],al=((X-q[0])*q[2]+(Z-q[1])*q[3])*(k?1:-1);e=1-sst(-6,2,al)}o=Math.max(o,e*13*sst(16.5,21,b)*(1-sst(27,64,b)))}return o};
+function landR(X,Z,mesh){let d=distAt(X,Z);const b=baseH(X,Z);const p=padD(X,Z)+7;d=Math.min(d,Math.max(p,0));if(d<8.4)return mesh?b-(d<7.6&&p>7.01?.28:.05):b;const w=weights(X,Z),k=sst(8.6,17,d),f=sst(16,FR,d),x=X/U+OX,y=Z/U+OY;const edge=Math.max(sst(12,-4,y),sst(374,392,x)*sst(196,176,y));let h=b;
+ if(b>0){const n=fbm(X*.0105+31,Z*.0105+17,5),q=fbm(X*.05+3,Z*.05+7,3);h+=w[0]*(k*q*1.6+f*30*n*n*sst(.0,14,b+6))+w[2]*(k*q*3+f*(12+190*n*n))+w[3]*(k*(q*2.6-.4)+f*(()=>{const m=fbm(X*.0068+40,Z*.0068,4);return sst(.50,.555,m)*(20+12*q)+sst(.60,.64,m)*18})())+edge*(30+120*n)}return TUN.length?h+tunH(X,Z):h}
 // ---- rota ----
 const ADJ=nodes.map(()=>[]);for(const r of roads){const K=[...r.kn].sort((a,b)=>a.s-b.s);for(let i=0;i<K.length-(r.c?0:1);i++){const a=K[i],b=K[(i+1)%K.length],l=i+1<K.length?b.s-a.s:r.len-a.s+b.s;ADJ[a.nd.i].push({to:b.nd.i,r,s0:a.s,d:1,l});ADJ[b.nd.i].push({to:a.nd.i,r,s0:b.s,d:-1,l})}}
 const ends=q=>{const r=q.r,o=[];for(const d of[1,-1]){let b=null,bl=1e9;for(const k of r.kn){let l=(k.s-q.s)*d;if(r.c)l=((l%r.len)+r.len)%r.len;if(l>=0&&l<bl){bl=l;b=k}}if(b)o.push({n:b.nd.i,l:bl,d})}return o};
@@ -39,10 +48,24 @@ export function route(ax,az,bx,bz){const A=near(ax,az),B=near(bx,bz);if(!A.r||!B
 // ---- noktalar ----
 const P_=(t,r,s,side,w,d,x={})=>{const R=roads[r],q=rp(R,s*R.len,side*(8.6+d/2+.5)),y=yawOf(q.tx,q.tz)+(side>0?-Math.PI/2:Math.PI/2);const e=rp(R,s*R.len,side*13);const o={t,x:q.x,z:q.z,yaw:y,w,d,ex:e.x,ez:e.z,...x};PAD.push(o);return o};
 // yaw: bina önü yola bakar (yerel +z yola doğru)
-export const POI=[P_('gallery',1,.385,1,52,40),P_('home',0,.012,1,34,30),P_('fuel',2,.80,-1,34,26),P_('fuel',0,.30,-1,34,26),P_('fuel',0,.655,1,34,26),P_('fix',3,.20,1,30,26),P_('fix',0,.462,-1,30,26),P_('fix',1,.73,1,30,26)];
+// köprüler: yolun suyu geçtiği aralıklar kendiliğinden bulunur
+export const BRG=[];for(const r of roads){let st=null;for(let i=0;i<=r.N;i++){const[d,w,u]=riverD(r.X[i],r.Z[i]),on=d<w+13&&u>.02;if(on&&st===null)st=i;if((!on||i===r.N)&&st!==null){if(i-st>6)BRG.push({r:r.i,a:st*r.ds,b:i*r.ds,w,x:(r.X[(st+i)>>1]),z:r.Z[(st+i)>>1]});st=null}}}
+{const R=roads[8],a=R.len*.345,b=a+190,o=[];for(let s=a;s<=b;s+=5){const q=rp(R,s);o.push([q.x,q.z,q.tx,q.tz])}TUN.push({r:8,a,b,p:o,x:o[o.length>>1][0],z:o[o.length>>1][1]})}
+// yolun bu noktası köprüde ya da tünelde mi
+export const spanAt=(r,s)=>{for(const b of BRG)if(b.r===r&&s>b.a-1&&s<b.b+1)return b;for(const t of TUN)if(t.r===r&&s>t.a-1&&s<t.b+1)return t;return null};
+export const POI=[P_('gallery',1,.385,1,52,40),P_('home',0,.012,1,34,30),P_('fuel',2,.80,-1,34,26),P_('fuel',0,.30,-1,34,26),P_('fuel',0,.655,1,34,26),P_('fix',3,.20,1,30,26),P_('fix',0,.462,-1,30,26),P_('fix',1,.73,1,30,26),P_('used',3,.50,1,40,28),P_('paint',2,.50,1,30,26),P_('paint',0,.565,1,30,26),P_('mod',7,.26,-1,30,26),P_('mod',0,.185,1,30,26),P_('perf',6,.565,1,30,26),P_('perf',0,.52,-1,30,26)];
 const E_=(r,s,x)=>{const q=rp(roads[r],s*roads[r].len,5.2);return{t:'race',x:q.x,z:q.z,ex:q.x,ez:q.z,...x}};
 export const RACEP=[E_(0,.06),E_(2,.30),E_(0,.70),E_(8,.22),E_(4,.72),E_(0,.93),E_(1,.90),E_(8,.62),E_(0,.17),E_(0,.60),E_(8,.90),E_(6,.62)];
-export const EXTRAP=[E_(0,.115),E_(0,.385),E_(5,.82),E_(7,.66),E_(0,.79),E_(8,.42),E_(1,.60),E_(0,.88)];
+export const EXTRAP=[E_(0,.115),E_(0,.385),E_(5,.82),E_(7,.66),E_(0,.765),E_(8,.53),E_(1,.60),E_(0,.88)];
 export const BOSSP=[E_(0,.24),E_(3,.85),E_(8,.75),E_(0,.625)];
 export const RADARS=[[0,.03],[0,.20],[0,.345],[0,.52],[0,.74],[0,.90],[1,.82],[1,.10],[6,.25],[8,.50]].map(([r,s],i)=>{const q=rp(roads[r],s*roads[r].len,9.3);return{i,r,s:s*roads[r].len,x:q.x,z:q.z,yaw:yawOf(q.tx,q.tz)}});
-export const SECRETS=[[0,.045,-34],[0,.135,-30],[0,.215,-32],[0,.29,40],[0,.365,-36],[8,.18,26],[8,.38,-24],[8,.58,22],[8,.80,-24],[0,.49,-38],[0,.565,40],[1,.86,-42],[0,.81,36],[4,.48,46],[7,.40,48]].map(([r,s,o],i)=>{const q=rp(roads[r],s*roads[r].len,o);return{i,x:q.x,z:q.z}});
+export const SECRETS=[[0,.045,-34],[0,.135,-30],[0,.215,-32],[0,.29,40],[0,.335,-36],[8,.18,26],[8,.38,-24],[8,.58,22],[8,.80,-24],[0,.49,-38],[0,.565,40],[1,.86,-42],[0,.81,36],[4,.48,46],[7,.40,48]].map(([r,s,o],i)=>{const q=rp(roads[r],s*roads[r].len,o);return{i,x:q.x,z:q.z}});
+
+// ---- semtler ve isimler ----
+export const DIST=[[152,137,'Merkez','City Centre',1],[121,118,'Eski Çarşı','Old Bazaar',1],[186,116,'Kuzey Mahalle','North Quarter',1],[186,160,'Sanayi','The Works',1],[121,163,'Rıhtım','Quayside',1],
+ [84,88,'Martı Koyu','Gull Cove',0],[76,130,'Zeytinli Sahil','Olive Shore',0],[76,186,'Fener Burnu','Lighthouse Point',0],[150,204,'Liman','The Harbour',0],[136,52,'Çamlık','Pinewood',0],[196,70,'Çınar Tepesi','Plane Hill',0],
+ [252,70,'Sisli Vadi','Misty Vale',2],[300,30,'Kartal Geçidi','Eagle Pass',2],[340,80,'Gözlemevi Tepesi','Observatory Hill',2],[290,100,'Rüzgâr Sırtı','Windmill Ridge',2],[250,132,'Tuz Ovası','Salt Flats',3],[352,128,'Akrep Vadisi','Scorpion Valley',3],[318,184,'Kızıl Kanyon','Red Canyon',3],[246,190,'Kervan Yolu','Caravan Road',3]].map(([x,y,a,b,r],i)=>{const q=m2(x,y);return{i,x:q[0],z:q[1],n:[a,b],r}});
+export const distr=(X,Z)=>{let b=null,d=1e18;for(const e of DIST){const q=(X-e.x)**2+(Z-e.z)**2;if(q<d){d=q;b=e}}return b};
+const BN=[['Kuzey Boğazı','North Gorge'],['Orta Köprü','Midtown Bridge'],['Kral Köprüsü','King’s Bridge'],['Martı Köprüsü','Gull Bridge']];
+for(const b of BRG){const y=b.z/U+OY,x=b.x/U+OX;b.n=x<150?BN[3]:y<112?BN[0]:y<165?BN[1]:BN[2];b.k=b.n===BN[2]?'susp':b.n===BN[1]?'arch':b.n===BN[0]?'arch':'truss'}
+TUN[0].n=['Kartal Tüneli','Eagle Tunnel'];

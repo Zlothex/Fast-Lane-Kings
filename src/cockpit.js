@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {grid,canvasTex,lerp,noiseTex} from './util.js';
-const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return[c.getContext('2d'),t]};
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=2;t.generateMipmaps=false;t.minFilter=T.LinearFilter;return[c.getContext('2d'),t]};
 // Kokpit: göstergeler canlıdır, draw() ile güncellenir
 export function cockpit(noise,rearTex,st_={}){const strip=st_.s||[1.1,.10,.05];const G=new T.Group(),nt=noise.clone();nt.repeat.set(6,6);nt.needsUpdate=true;
  const le=new T.MeshStandardMaterial({color:st_.d||0x141416,roughness:.72,bumpMap:nt,bumpScale:.6,side:2}),al=new T.MeshStandardMaterial({color:0x1d1d20,roughness:.95,side:2}),bk=new T.MeshPhysicalMaterial({color:0x040405,roughness:.12,clearcoat:1}),me=new T.MeshStandardMaterial({color:0x8f9196,metalness:1,roughness:.3}),rd=new T.MeshStandardMaterial({color:st_.wood?0x6b3a18:0x8f0d12,roughness:st_.wood?.28:.7});
@@ -12,13 +12,13 @@ export function cockpit(noise,rearTex,st_={}){const strip=st_.s||[1.1,.10,.05];c
  add(grid(60,2,(u,v)=>{const x=lerp(-.84,.84,u),e=Math.abs(x)/.86;return[x,.742-.02*e*e-v*.05,-.284+.10*e*e+v*.022]}),rd);
  for(const x of[-.72,.18+.04,.46,.72]){const e=Math.abs(x)/.86,z=-.31+.10*e*e;const p=new T.Group();p.position.set(x,.815,z);p.rotation.y=-x*.22;G.add(p);add(new RoundedBoxGeometry(.17,.052,.03,3,.01),bk,0,0,0,0,0,0,p);for(let k=0;k<4;k++)add(new T.BoxGeometry(.155,.003,.012),me,0,-.016+k*.0105,.013,.4,0,0,p)}
  // cluster
- const[cc,ct]=cv(1024,384);
+ const[cc,ct]=cv(640,240);cc.scale(.625,.625);
  add(new RoundedBoxGeometry(.36,.135,.02,3,.012),bk,-.37,.812,-.272,-.22);add(new T.PlaneGeometry(.335,.1255),new T.MeshBasicMaterial({map:ct,color:new T.Color(.85,.85,.85)}),-.37,.8145,-.2605,-.22);
  if(st_.wood){add(grid(50,3,(u,v)=>{const x=lerp(-.83,.83,u),e=Math.abs(x)/.86;return[x,.742-.02*e*e-v*.10,-.276+.10*e*e+v*.03]}),rd)}
  if(st_.cage){const cg=new T.MeshStandardMaterial({color:0xd8d8d8,roughness:.4,metalness:.3});for(const s of[1,-1]){add(new T.CylinderGeometry(.02,.02,1.25,10),cg,s*.74,.72,-.08,.55);add(new T.CylinderGeometry(.02,.02,1.5,10),cg,s*.60,1.17,.45,Math.PI/2)}}
  if(st_.bead)for(let i=0;i<9;i++)add(new T.SphereGeometry(.011,10,8),new T.MeshStandardMaterial({color:i%2?0x1a6fd0:0xf0f0f0,roughness:.2}),.03+Math.sin(i*.4)*.02,1.06-i*.022,-.14);
  // center screen
- const[mc,mt]=cv(640,400);
+ const[mc,mt]=cv(400,250);mc.scale(.625,.625);
  const cs=new T.Group();cs.position.set(.02,.905,-.40);cs.rotation.set(-.1,-.17,0);G.add(cs);if(st_.big){cs.scale.set(1.35,1.3,1);cs.position.y+=.02}if(st_.noscr)cs.visible=false;add(new RoundedBoxGeometry(.27,.168,.016,3,.008),bk,0,0,0,0,0,0,cs);add(new T.PlaneGeometry(.252,.151),new T.MeshBasicMaterial({map:mt,color:new T.Color(.7,.7,.7)}),0,0,.0088,0,0,0,cs);
  // wheel
  const col=new T.Group();col.position.set(-.37,.775,-.10);col.rotation.x=-.34;G.add(col);const W=new T.Group();col.add(W);add(new T.CylinderGeometry(.035,.045,.2,20),le,0,0,-.11,Math.PI/2,0,0,col);

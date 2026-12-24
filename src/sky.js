@@ -26,12 +26,12 @@ T.ShaderChunk.fog_vertex='#ifdef USE_FOG\nvFogDepth=length(mvPosition.xyz);vFW=(
 export const FOGFN=`vec3 fogC(vec3 d){float y=max(d.y,0.),m=max(dot(d,fS),0.);vec3 c=mix(fH,fZ,1.-exp(-y*4.2));float az=max(dot(normalize(d.xz+1e-5),normalize(fS.xz)),0.);c=mix(c,fG,pow(az,3.)*exp(-y*7.)*.85);return c+fC*(pow(m,90.)*.45+pow(m,12.)*.22);}`;
 T.ShaderChunk.fog_pars_fragment='#ifdef USE_FOG\nuniform vec3 fS,fZ,fH,fG,fC;uniform float fD,fF;varying float vFogDepth;varying vec3 vFW;'+FOGFN+'\n#endif';
 T.ShaderChunk.fog_fragment=`#ifdef USE_FOG
-{float ff=1.-exp(-pow(vFogDepth*fD,1.35));ff=max(ff,smoothstep(.70,.985,vFogDepth/fF));gl_FragColor.rgb=mix(gl_FragColor.rgb,fogC(normalize(vFW)),ff);}
+{float ff=1.-exp(-pow(length(vFW)*fD,1.35));ff=max(ff,smoothstep(.70,.985,length(vFW)/fF));gl_FragColor.rgb=mix(gl_FragColor.rgb,fogC(normalize(vFW)),ff);}
 #endif`;
 export class Sky{
  constructor(scene,ren){this.scene=scene;this.ren=ren;S.nt.value=noiseTex();this.cur={};
   const mat=vs=>new T.ShaderMaterial({uniforms:S,side:T.BackSide,depthWrite:false,fog:false,vertexShader:vs,fragmentShader:SKYF+'void main(){gl_FragColor=vec4(sky(normalize(vD)),1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'});
-  this.dome=new T.Mesh(new T.SphereGeometry(1,48,32),mat('varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}'));this.dome.frustumCulled=false;this.dome.renderOrder=-10;scene.add(this.dome);
+  this.dome=new T.Mesh(new T.SphereGeometry(1,48,32),mat('varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}'));this.dome.frustumCulled=false;this.dome.renderOrder=20;scene.add(this.dome);
   scene.fog=new T.FogExp2(0xffffff,.001);
   // yansıma ortamı
   const e=this.env=new T.Scene();e.add(new T.Mesh(new T.SphereGeometry(50,40,24),mat('varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}')));
@@ -47,6 +47,6 @@ export class Sky{
   S.cZ.value.set(...R(L('cZ'),1.25,.85));S.cH.value.set(...R(L('cH'),.72,.8));S.cG.value.set(...R(L('cG'),.42,.8));S.cS.value.set(...L('cS')).multiplyScalar(1-rain*.93);
   S.sunD.value.set(...L('sun')).normalize();S.st.value=l('st')*(1-rain);S.cov.value=rain;S.den.value=l('den')*(1+wet*.75+snow*1.5+fog*6.5);S.snow.value=snow;S.night.value=l('night');S.wet.value=wet;this.night=l('night');
   this.sun.color.setRGB(...L('sunC'));this.sun.intensity=l('sunI')*(1-rain*.82);this.hemi.color.setRGB(...L('hs'));this.hemi.groundColor.setRGB(...L('hg'));this.hemi.intensity=l('hi')*(1+rain*.25);this.exp=l('exp')*(1+rain*.12);this.rn=rain}
- bake(){const n=this.night;this.nl.visible=n>.35;this.nl.children.forEach(c=>c.material.opacity=1);this.nl.position.y=0;this.gm.color.setRGB(lerp(.025,.004,n),lerp(.019,.004,n),lerp(.016,.005,n));if(n<.35)this.gm.color.multiplyScalar(1+this.hemi.intensity);const o=this.rt;this.rt=this.pm.fromScene(this.env,.004);this.scene.environment=this.rt.texture;if(o)o.dispose()}
+ bake(){const n=this.night;this.nl.visible=n>.35;this.nl.children.forEach(c=>c.material.opacity=1);this.nl.position.y=0;this.gm.color.setRGB(lerp(.025,.004,n),lerp(.019,.004,n),lerp(.016,.005,n));if(n<.35)this.gm.color.multiplyScalar(1+this.hemi.intensity);const o=this.rt;this.rt=this.pm.fromScene(this.env,.004,.1,100,{size:this.bs||256});this.scene.environment=this.rt.texture;if(o)o.dispose()}
  follow(p){const k=this.range*2/2048*8||1;const x=Math.round(p.x/k)*k,z=Math.round(p.z/k)*k;this.sun.target.position.set(x,p.y,z);this.sun.position.copy(this.sun.target.position).addScaledVector(S.sunD.value,200)}
 }
