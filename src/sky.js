@@ -7,7 +7,7 @@ const MOOD={
  day:{sun:[-.55,.80,-.45],cZ:[.09,.235,.58],cH:[.50,.64,.78],cG:[.66,.70,.74],cS:[1.0,.92,.74],st:0,sunC:[1,.88,.72],sunI:4.3,hs:[.40,.55,.80],hg:[.16,.13,.09],hi:1.25,den:.00080,exp:.74,night:0},
  night:{sun:[.45,.5,-1],cZ:[.006,.010,.024],cH:[.050,.045,.065],cG:[.10,.07,.06],cS:[.02,.03,.05],st:.5,sunC:[.27,.43,1],sunI:.24,hs:[.023,.036,.08],hg:[.02,.013,.008],hi:.75,den:.0019,exp:1.15,night:1}};
 export const S={sunD:{value:v([0,1,0])},cZ:{value:v([0,0,0])},cH:{value:v([0,0,0])},cG:{value:v([0,0,0])},cS:{value:v([0,0,0])},st:{value:0},cov:{value:0},nt:{value:null},den:{value:.001},far:{value:800},
- night:{value:0},wet:{value:0},refl:{value:0},rf:{value:null},rs:{value:new T.Vector2(1,1)},time:{value:0}};
+ night:{value:0},wet:{value:0},snow:{value:0},refl:{value:0},rf:{value:null},rs:{value:new T.Vector2(1,1)},time:{value:0}};
 const SKYF=`uniform vec3 sunD,cZ,cH,cG,cS;uniform float st,cov;uniform sampler2D nt;varying vec3 vD;
 vec3 sky(vec3 d){float y=max(d.y,0.);float m=max(dot(d,sunD),0.);
 vec3 c=mix(cH,cZ,1.-exp(-y*4.2));float az=max(dot(normalize(d.xz+1e-5),normalize(sunD.xz)),0.);
@@ -42,11 +42,11 @@ export class Sky{
   this.sun=new T.DirectionalLight(0xffffff,1);this.sun.shadow.bias=-.0005;this.sun.shadow.normalBias=.07;this.sun.shadow.radius=2.5;scene.add(this.sun,this.sun.target);
   this.hemi=new T.HemisphereLight(0xffffff,0,1);scene.add(this.hemi)}
  shadows(size,range){const s=this.sun;s.castShadow=size>0;this.range=range;if(s.shadow.map){s.shadow.map.dispose();s.shadow.map=null}if(size){s.shadow.mapSize.set(size,size);const c=s.shadow.camera;c.left=c.bottom=-range;c.right=c.top=range;c.near=1;c.far=420;c.updateProjectionMatrix()}}
- set(a,b,t,rain,city=0){const A=MOOD[a],B=MOOD[b],L=k=>A[k].map((x,i)=>lerp(x,B[k][i],t)),l=k=>lerp(A[k],B[k],t);
-  const g=x=>{const m=x[0]*.3+x[1]*.5+x[2]*.2;return[m*.92,m*.97,m*1.06]},R=(x,k,q)=>x.map((c,i)=>lerp(c,g(x)[i]*k,rain*q));
+ set(a,b,t,rain0,snow=0,fog=0){const wet=rain0,rain=Math.min(1,Math.max(rain0,snow*.72,fog*.62)),br=1+snow*.5+fog*.35;const A=MOOD[a],B=MOOD[b],L=k=>A[k].map((x,i)=>lerp(x,B[k][i],t)),l=k=>lerp(A[k],B[k],t);
+  const g=x=>{const m=x[0]*.3+x[1]*.5+x[2]*.2;return[m*.92,m*.97,m*1.06]},R=(x,k,q)=>x.map((c,i)=>lerp(c,g(x)[i]*k*br,rain*q));
   S.cZ.value.set(...R(L('cZ'),1.25,.85));S.cH.value.set(...R(L('cH'),.72,.8));S.cG.value.set(...R(L('cG'),.42,.8));S.cS.value.set(...L('cS')).multiplyScalar(1-rain*.93);
-  S.sunD.value.set(...L('sun')).normalize();S.st.value=l('st')*(1-rain);S.cov.value=rain;S.den.value=l('den')*(1+rain*.75);S.night.value=l('night');S.wet.value=rain;this.night=l('night');
-  this.sun.color.setRGB(...L('sunC'));this.sun.intensity=l('sunI')*(1-rain*.82);this.hemi.color.setRGB(...L('hs'));this.hemi.groundColor.setRGB(...L('hg'));this.hemi.intensity=l('hi')*(1+rain*.25);this.exp=l('exp')*(1+rain*.12);this.city=city}
+  S.sunD.value.set(...L('sun')).normalize();S.st.value=l('st')*(1-rain);S.cov.value=rain;S.den.value=l('den')*(1+wet*.75+snow*1.5+fog*6.5);S.snow.value=snow;S.night.value=l('night');S.wet.value=wet;this.night=l('night');
+  this.sun.color.setRGB(...L('sunC'));this.sun.intensity=l('sunI')*(1-rain*.82);this.hemi.color.setRGB(...L('hs'));this.hemi.groundColor.setRGB(...L('hg'));this.hemi.intensity=l('hi')*(1+rain*.25);this.exp=l('exp')*(1+rain*.12);this.rn=rain}
  bake(){const n=this.night;this.nl.visible=n>.35;this.nl.children.forEach(c=>c.material.opacity=1);this.nl.position.y=0;this.gm.color.setRGB(lerp(.025,.004,n),lerp(.019,.004,n),lerp(.016,.005,n));if(n<.35)this.gm.color.multiplyScalar(1+this.hemi.intensity);const o=this.rt;this.rt=this.pm.fromScene(this.env,.004);this.scene.environment=this.rt.texture;if(o)o.dispose()}
  follow(p){const k=this.range*2/2048*8||1;const x=Math.round(p.x/k)*k,z=Math.round(p.z/k)*k;this.sun.target.position.set(x,p.y,z);this.sun.position.copy(this.sun.target.position).addScaledVector(S.sunD.value,200)}
 }

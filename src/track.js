@@ -19,4 +19,6 @@ const H=[
  (s,o)=>.14*sst(8.42,8.5,Math.abs(o)),
  (s,o)=>{const d=Math.abs(o)-9;if(d<0)return-.02;const n=fbm(s*.010+13,o*.012,5),k=fbm(s*.055,o*.055+3,3);if(o>0)return sst(1,8,d)*(1.5+6*k)+Math.pow(sst(3,150,d),.8)*(34+230*n*n)-.05;return-sst(3,34,d)*(5+12*k)+sst(46,240,d)*(20+250*n*n)-.03},
  (s,o)=>{const d=Math.abs(o)-9;if(d<0)return-.02;const k=fbm(s*.03,o*.03+7,3),m=fbm(s*.0062+(o>0?0:40),o*.0075,4);return sst(1.5,24,d)*(k*3.4-.5)+sst(30,80,d)*(sst(.50,.555,m)*(24+14*k)+sst(.60,.64,m)*22)}];
-export function ground(s,o){if(Math.abs(o)<8.4)return-.02;const w=regionW(s);let h=0;for(let i=0;i<4;i++)if(w[i]>.001)h+=w[i]*H[i](s,o);return h}
+// köprü (b) ve tünel (t) bölümleri
+const FP=1250;export function feat(s){const k=Math.floor(s/FP);if(k<0)return null;const a=k*FP+620,b=a+250;if(s<a||s>b)return null;const m=(a+b)/2,w=regionW(m),r=w.indexOf(Math.max(...w));if(w[r]<.98||r===1)return null;const t=r===2?(k%2?'b':'t'):r===3?(k%2?null:'b'):(k%2?null:'b');return t?{t,a,b,r}:null}
+export function ground(s,o){if(Math.abs(o)<8.4)return-.02;const w=regionW(s);let h=0;for(let i=0;i<4;i++)if(w[i]>.001)h+=w[i]*H[i](s,o);const f=feat(s);if(f&&f.t==='b'){const e=sst(0,34,Math.min(s-f.a,f.b-s))*sst(8.6,11,Math.abs(o));h=lerp(h,f.r===0?-34:Math.min(h,-30),e*(f.r===0?1-sst(170,330,o):1-sst(120,300,Math.abs(o))*.75))}return h}

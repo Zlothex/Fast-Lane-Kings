@@ -2,7 +2,8 @@
 
 Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefonda dokunmatik tuşlarla oynanır. Kurulum gerekmez.
 
-![Fast Lane Kings](docs/ekran.jpg)
+![Şehir](docs/ekran.jpg)
+![Köprü](docs/kopru.jpg)
 
 ## İçindekiler
 
@@ -10,15 +11,20 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Araba galerisi:** salonda gez, incele, 90 saniye test sürüşü yap, satın al
 - **Tam oyun kolu desteği:** menüler dahil, titreşim ve tuş ayarı
 - **Kariyer:** 12 yarış, 7 rakip
-- **Sonsuz yol:** trafik, gece-gündüz döngüsü, değişen hava ve bölgeler
-- **Polisten kaç:** her kaçışta zorlaşan kovalamaca
+- **Etkinlikler:** zamana karşı, drift, hız tuzağı, eleme
+- **Çeteler:** 4 patronu yen, arabalarını kazan
+- **Günlük görevler:** her gün üç yeni görev, internet gerekmez
+- **Hayalet araba:** en iyi zamanınla yarış
+- **Tekrar izleme ve foto modu**
+- **Sonsuz yol:** trafik, gece-gündüz döngüsü; yağmur, kar, sis ve fırtına; köprüler ve tüneller
+- **Polisten kaç:** barikat, çivili şerit ve helikopterle zorlaşan kovalamaca
 - **4 bölge:** sahil, şehir, dağ, çöl
 - **12 markasız araba:** her birinin kendi motor sesi ve kokpiti var
 - **Modifiye:** renk, jant, rüzgârlık, cam filmi, alt neon, plaka yazısı, güçlendirme
 - **İkinci el pazarı:** arabanı sat, her gün değişen fırsatları yakala
 - **4 kamera:** takip, uzak, kokpit (FPS), kaput
 - İnternet olmadan oynanır: bir kez açıldıktan sonra cihazda kalır
-- Türkçe ve İngilizce, ilerleme tarayıcıda saklanır
+- Türkçe ve İngilizce, ilerleme tarayıcıda saklanır, dosyaya yedeklenebilir
 
 ## Kontroller
 
