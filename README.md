@@ -13,7 +13,9 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Sonsuz yol:** trafik, gece-gündüz döngüsü, değişen hava ve bölgeler
 - **Polisten kaç:** her kaçışta zorlaşan kovalamaca
 - **4 bölge:** sahil, şehir, dağ, çöl
-- **6 markasız araba:** renk ve güçlendirme, hasar, drift, nitro
+- **12 markasız araba:** her birinin kendi motor sesi ve kokpiti var
+- **Modifiye:** renk, jant, rüzgârlık, cam filmi, alt neon, plaka yazısı, güçlendirme
+- **İkinci el pazarı:** arabanı sat, her gün değişen fırsatları yakala
 - **4 kamera:** takip, uzak, kokpit (FPS), kaput
 - İnternet olmadan oynanır: bir kez açıldıktan sonra cihazda kalır
 - Türkçe ve İngilizce, ilerleme tarayıcıda saklanır

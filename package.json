@@ -1,1 +1,1 @@
-{"name":"fast-lane-kings","version":"1.1.0","private":true,"type":"module","scripts":{"build":"node build.mjs"},"devDependencies":{"esbuild":"^0.25.0","three":"^0.188.0"}}
+{"name":"fast-lane-kings","version":"1.2.0","private":true,"type":"module","scripts":{"build":"node build.mjs"},"devDependencies":{"esbuild":"^0.25.0","three":"^0.188.0"}}

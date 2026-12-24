@@ -7,7 +7,7 @@ import {terrMat,mat4,Pool,lampTex} from './world.js';
 import {roads,nodes,rp,near,distAt,weights,baseH,landH,padD,yawOf,route,POI,RACEP,EXTRAP,BOSSP,RADARS,SECRETS,EX,U,OX,OY} from './map.js';
 import {save,L,EV,money,lang} from './data.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);const mv=(a,b,d)=>a<b?Math.min(b,a+d):Math.max(b,a-d),damp=(a,b,k,dt)=>lerp(a,b,1-Math.exp(-k*dt));const angd=(a,b)=>{let d=(a-b)%(Math.PI*2);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return d};
-const TS=150,SEAY=0;const TK=[['sedan',.32],['hatch',.26],['suv',.22],['van',.12],['truck',.08]],TC=[0xb9bdc2,0x14202e,0x2b3138,0xc8c4ba,0x6d1015,0xd8dadc,0x23405e,0x55513f,0x8a6a2a];
+const TS=150,SEAY=0;const TK=[['sedan',.20],['hatch',.17],['suv',.14],['electric',.10],['pickup',.10],['mini',.10],['classic',.04],['van',.09],['truck',.06]],TC=[0xb9bdc2,0x14202e,0x2b3138,0xc8c4ba,0x6d1015,0xd8dadc,0x23405e,0x55513f,0x8a6a2a];
 export const ICON={gallery:['G','#e8263c'],home:['E','#35d0ea'],fuel:['B','#ffc94a'],fix:['T','#f4f0ea'],race:['Y','#ffc94a'],boss:['P','#c86bff'],dest:['','#e8263c']};
 export class Roam{
  constructor(g){this.g=g;const q=this.q=g.q,W=g.world,G=this.G=new T.Group();g.scene.add(G);W.g.visible=false;this.col=[];this.mats=[];const own=m=>(this.mats.push(m),m);
