@@ -20,10 +20,10 @@ function roadMat(q){const m=new T.MeshStandardMaterial({color:0xffffff,roughness
  float cr=smoothstep(.018,.0,abs(texture2D(nt,vR*${f(9)}+.17).r-.5))*smoothstep(.45,.62,n0.g);g*=1.-.45*cr;
  g*=1.-.35*LN(mod(sz,16.),8.,.012);
  float wear=smoothstep(.30,.52,n1.g*.65+n0.g*.45);
- float l=max(LN(abs(x),7.,.075),LN(abs(x),.14,.065));l=max(l,LN(abs(x),3.5,.065)*step(mod(sz,12.),4.5));l*=mix(.55,1.,wear);
+ float l=max(LN(abs(x),7.,.075),LN(abs(x),.14,.065));l=max(l,LN(abs(x),3.5,.065)*step(mod(sz,12.),4.5));l*=mix(.55,1.,wear)*step(-.5,vW4.x);
  vec3 ac=mix(vec3(1.03,1.,.98),vec3(1.22,1.06,.86),vW4.w);
  diffuseColor.rgb=mix(g*ac,vec3(.72,.70,.65)*(.8+.3*n1.g),l*.92);
- float ed=smoothstep(7.2,8.3,abs(x))*(1.-vW4.y);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.12,.10,.06),vec3(.34,.23,.13),vW4.w)*(.5+n1.g),ed*smoothstep(.3,.6,n0.g+n1.b*.3));
+ float ed=smoothstep(7.2,8.3,abs(x))*(1.-vW4.y)*step(-.5,vW4.x);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.12,.10,.06),vec3(.34,.23,.13),vW4.w)*(.5+n1.g),ed*smoothstep(.3,.6,n0.g+n1.b*.3));
  float pud=smoothstep(.40,.60,n0.r*.75+n2.r*.35+tr*.05);pudd=pud;rgh=mix(.90-.10*tr-.2*l,mix(.46,.17,pud),uW);diffuseColor.rgb*=mix(1.,mix(.62,.42,pud),uW);
  float lg=lampG(vR)*vW4.y*uN;`);
  rp(s,'#include <roughnessmap_fragment>','float roughnessFactor=rgh;');
@@ -32,9 +32,9 @@ function roadMat(q){const m=new T.MeshStandardMaterial({color:0xffffff,roughness
  vec3 rc=vec3(0.);float w=0.;float sp=mix(.075,.018,pudd);for(int i=-3;i<=3;i++){float h=float(i)/3.;float ww=exp(-h*h*2.);vec2 o=vec2((q.g*.05+q2.b*.030)*near,h*sp+(q.r*.08+q2.g*.05)*near);rc+=min(texture2D(rf,clamp(sc+o,.002,.998)).rgb,vec3(4.))*ww;w+=ww;}rc/=w;
  float fr=.05+.95*pow(1.-max(dot(normalize(vViewPosition),normal),0.),4.);outgoingLight+=rc*fr*mix(.40,1.,pudd)*uR;}
  #include <opaque_fragment>`)};return m}
-function terrMat(){const m=new T.MeshStandardMaterial({color:0xffffff,roughness:.95,side:2});
- m.onBeforeCompile=s=>{base(m,s);vp(s,'#include <common>','#include <common>\nattribute vec4 aR;attribute float aH;varying vec3 vR;varying vec3 vN2;varying vec4 vW4;');vp(s,'#include <begin_vertex>','#include <begin_vertex>\nvR=vec3(uv,aH);vN2=normal;vW4=aR;');
- rp(s,'#include <common>',`#include <common>\nvarying vec3 vR;varying vec3 vN2;varying vec4 vW4;${NOISE_DECL}${LAMP}float pave=0.;`);
+export function terrMat(roam){const m=new T.MeshStandardMaterial({color:0xffffff,roughness:.95,side:2});m.customProgramCacheKey=()=>'terr'+(roam?1:0);
+ m.onBeforeCompile=s=>{base(m,s);vp(s,'#include <common>','#include <common>\nattribute vec4 aR;attribute float aH;varying vec3 vR;varying vec3 vN2;varying vec4 vW4;'+(roam?'attribute float aK;varying float vH3;':''));vp(s,'#include <begin_vertex>','#include <begin_vertex>\nvR=vec3(uv,aH);vN2=normal;vW4=aR;'+(roam?'vH3=aK;':''));
+ rp(s,'#include <common>',`#include <common>\nvarying vec3 vR;varying vec3 vN2;varying vec4 vW4;${roam?'varying float vH3;':''}${NOISE_DECL}${LAMP}float pave=0.;`);
  rp(s,'#include <color_fragment>',`float up=abs(normalize(vN2).y);vec2 P=vR.xy;vec3 a=texture2D(nt,P*${f(3)}).rgb,b=texture2D(nt,P*${f(21)}).rgb,c=texture2D(nt,P*${f(115)}).rgb;
  vec3 r1=texture2D(nt,vec2(P.x+P.y,vR.z*2.6)*${f(6)}).rgb,r2=texture2D(nt,vec2(P.x-P.y,vR.z*3.)*${f(31)}).rgb;
  vec3 gr=mix(vec3(.105,.098,.034),vec3(.215,.155,.062),smoothstep(.35,.68,a.r*.7+b.g*.4));vec3 gm=mix(vec3(.045,.072,.022),vec3(.115,.120,.040),smoothstep(.35,.68,a.r*.7+b.g*.4));gr=mix(gr,gm,vW4.z);
@@ -44,18 +44,18 @@ function terrMat(){const m=new T.MeshStandardMaterial({color:0xffffff,roughness:
  gr=mix(gr,sa,vW4.w);rk=mix(rk,rs2,vW4.w);
  float t=smoothstep(.80,.60,up+(b.g-.5)*.28);vec3 col=mix(gr,rk,t);
  float sn=vW4.z*smoothstep(58.,112.,vR.z+b.r*46.+b.g*18.)*smoothstep(.45,.72,up+(b.g-.5)*.3);col=mix(col,vec3(.80,.83,.88),sn);
- vec2 tl=abs(fract(P*vec2(1.25,1.25))-.5);float jn=smoothstep(.485,.497,max(tl.x,tl.y));vec3 pv=vec3(.185,.178,.168)*(.75+.35*c.g+.22*(texture2D(nt,floor(P*1.25)*.173).g-.5))*(1.-.35*jn*exp(-length(fwidth(P))*6.));pv=mix(pv,vec3(.30,.29,.28),1.-smoothstep(8.62,8.66,abs(P.x)));
+ vec2 tl=abs(fract(P*vec2(1.25,1.25))-.5);float jn=smoothstep(.485,.497,max(tl.x,tl.y));vec3 pv=vec3(.185,.178,.168)*(.75+.35*c.g+.22*(texture2D(nt,floor(P*1.25)*.173).g-.5))*(1.-.35*jn*exp(-length(fwidth(P))*6.));${roam?'':'pv=mix(pv,vec3(.30,.29,.28),1.-smoothstep(8.62,8.66,abs(P.x)));'}
  pave=smoothstep(.45,.55,vW4.y);col=mix(col,pv,pave);diffuseColor.rgb=col*mix(1.,.62,uW);`);
  rp(s,'#include <roughnessmap_fragment>','float roughnessFactor=mix(.95,.42,uW*pave);');
- rp(s,'#include <emissivemap_fragment>',`totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.60,.29)*lampG(P)*vW4.y*uN*1.9+diffuseColor.rgb*vec3(1.,.7,.4)*uN*pave*exp(-pow((abs(P.x)-21.)/3.5,2.))*1.3;`);
+ rp(s,'#include <emissivemap_fragment>',`totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.60,.29)*${roam?'exp(-pow(max(vH3-2.,0.)/9.,2.))*.75':'lampG(P)'}*vW4.y*uN*1.9+diffuseColor.rgb*vec3(1.,.7,.4)*uN*pave*${roam?'0.':'exp(-pow((abs(P.x)-21.)/3.5,2.))'}*1.3;`);
  rp(s,'#include <normal_fragment_maps>',`{vec3 q0=texture2D(nt,P*${f(31)}+vR.z*.11).rgb;vec3 q1=texture2D(nt,P*${f(134)}+vR.z*.5).rgb;normal=normalize(normal+((vec3(q0.g,q0.r,q1.g)-.5)*.75+(q1.bgr-.5)*.35)*(1.-pave*.93)*exp(-vFogDepth*.004));}`)};return m}
 // ---- ortak havuz: her tür için tek çizim çağrısı ----
-class Pool{constructor(scene,geo,mat,per,slots,o={}){this.per=per;this.m=new T.InstancedMesh(geo,mat,per*slots);this.m.frustumCulled=false;this.m.castShadow=!!o.cast;this.m.receiveShadow=o.recv!==false;this.m.instanceMatrix.array.fill(0);this.attr={};for(const k in o.attr||{}){const a=new T.InstancedBufferAttribute(new Float32Array(per*slots*o.attr[k]),o.attr[k]);geo.setAttribute(k,a);this.attr[k]=a}scene.add(this.m)}
+export class Pool{constructor(scene,geo,mat,per,slots,o={}){this.per=per;this.m=new T.InstancedMesh(geo,mat,per*slots);this.m.frustumCulled=false;this.m.castShadow=!!o.cast;this.m.receiveShadow=o.recv!==false;this.m.instanceMatrix.array.fill(0);this.attr={};for(const k in o.attr||{}){const a=new T.InstancedBufferAttribute(new Float32Array(per*slots*o.attr[k]),o.attr[k]);geo.setAttribute(k,a);this.attr[k]=a}scene.add(this.m)}
  fill(slot,list){const A=this.m.instanceMatrix.array,b=slot*this.per;A.fill(0,b*16,(b+this.per)*16);const n=Math.min(list.length,this.per);for(let i=0;i<n;i++){list[i].m.toArray(A,(b+i)*16);for(const k in this.attr)this.attr[k].array.set(list[i][k],(b+i)*this.attr[k].itemSize)}
   this.m.instanceMatrix.addUpdateRange(b*16,this.per*16);this.m.instanceMatrix.needsUpdate=true;for(const k in this.attr){const a=this.attr[k];a.addUpdateRange(b*a.itemSize,this.per*a.itemSize);a.needsUpdate=true}}
  dispose(){this.m.removeFromParent();this.m.geometry.dispose();this.m.material.dispose();this.m.dispose()}}
 const Y=new T.Vector3(0,1,0),_q=new T.Quaternion,_s=new T.Vector3;
-const mat4=(p,yaw,sx,sy=sx,sz=sx)=>new T.Matrix4().compose(p,_q.setFromAxisAngle(Y,yaw),_s.set(sx,sy,sz));
+export const mat4=(p,yaw,sx,sy=sx,sz=sx)=>new T.Matrix4().compose(p,_q.setFromAxisAngle(Y,yaw),_s.set(sx,sy,sz));
 // ---- bitki dokuları ----
 function leafTex(kind){const n=kind=='grass'?256:512;return leafCanvas(n,(c,w)=>{const r=rng(kind=='pine'?5:kind=='fir'?15:9);c.scale(n/512,n/512);
  if(kind=='grass'){for(let i=0;i<330;i++){const x=30+r()*452,h=(70+r()*400)*(1-Math.abs(x-256)/420),b=(r()-.5)*170;c.strokeStyle=`hsl(${40+r()*26},${28+r()*22}%,${24+r()*28}%)`;c.lineWidth=2.5+r()*3;c.beginPath();c.moveTo(x,512);c.quadraticCurveTo(x+b*.25,512-h*.65,x+b,512-h);c.stroke()}return}
@@ -111,14 +111,14 @@ export class World{
   const at0=canvasTex(1024,1024,(c,w)=>{c.fillStyle='#08080c';c.fillRect(0,0,w,w);SIGNS.forEach(([t,k],i)=>{c.save();c.translate(0,i*128);c.strokeStyle=k;c.lineWidth=5;c.strokeRect(12,10,1000,108);c.font='bold 74px Arial';c.textAlign='center';c.textBaseline='middle';c.shadowColor=k;c.shadowBlur=22;c.fillStyle=k;c.fillText(t,512,68);c.shadowBlur=0;c.globalAlpha=.55;c.strokeStyle='#fff';c.lineWidth=1.5;c.strokeText(t,512,68);c.restore()})});
   const sm=this.sm=new T.MeshBasicMaterial({map:at0,side:2});sm.onBeforeCompile=s=>{base(sm,s);vp(s,'#include <common>','#include <common>\nattribute float aI;');vp(s,'#include <uv_vertex>','#include <uv_vertex>\nvMapUv=vec2(uv.x,(uv.y+7.-aI)/8.);');rp(s,'#include <common>','#include <common>\nuniform float uN;');rp(s,'#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb*=mix(.7,1.9,uN);')};P.sign=new Pool(G,new T.PlaneGeometry(1,1),sm,8,N,{attr:{aI:1}});
   // lamba parıltısı
-  this.glowT=lampTex();this.glowN=6;const gp=new T.BufferGeometry();gp.setAttribute('position',new T.BufferAttribute(new Float32Array(N*6*3).fill(-9999),3));this.glow=new T.Points(gp,new T.PointsMaterial({map:this.glowT,size:6,sizeAttenuation:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending,color:0xffffff}));this.glow.frustumCulled=false;G.add(this.glow);
+  this.glowT=lampTex();this.seaM=null;this.glowN=6;const gp=new T.BufferGeometry();gp.setAttribute('position',new T.BufferAttribute(new Float32Array(N*6*3).fill(-9999),3));this.glow=new T.Points(gp,new T.PointsMaterial({map:this.glowT,size:6,sizeAttenuation:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending,color:0xffffff}));this.glow.frustumCulled=false;G.add(this.glow);
   // deniz
   const sea=new T.MeshPhysicalMaterial({color:0x06202c,roughness:.13,envMapIntensity:1.15});this.so={value:new T.Vector2};sea.onBeforeCompile=s=>{base(sea,s);s.uniforms.uO=this.so;vp(s,'#include <common>','#include <common>\nvarying vec2 vS;uniform vec2 uO;');vp(s,'#include <begin_vertex>','#include <begin_vertex>\nvS=vec2(position.x,-position.y)+uO;');rp(s,'#include <common>','#include <common>\nvarying vec2 vS;uniform sampler2D nt;uniform float uT;');
    rp(s,'#include <normal_fragment_maps>',`{float dd=length(vViewPosition);float k=1./(1.+dd*.0016);vec2 w=(texture2D(nt,vS*5./1024.+uT*.002).rg+texture2D(nt,vS.yx*17./1024.+.4-uT*.004).gr*.8+texture2D(nt,vS*61./1024.+uT*.011).gr*.55*k+texture2D(nt,vS.yx*215./1024.-uT*.03).rg*.35*k*k-1.33);normal=normalize((viewMatrix*vec4(normalize(vec3(w.x*.34,1.,w.y*.34)),0.)).xyz);}`)};
-  this.sea=new T.Mesh(new T.PlaneGeometry(9000,9000),sea);this.sea.rotation.x=-Math.PI/2;this.sea.frustumCulled=false;G.add(this.sea);
+  this.seaM=sea;this.sea=new T.Mesh(new T.PlaneGeometry(9000,9000),sea);this.sea.rotation.x=-Math.PI/2;this.sea.frustumCulled=false;G.add(this.sea);
   // uzak dağlar
   const mg=[];for(const[d,h,sd]of[[1500,330,1],[2600,560,5]])mg.push(grid(260,12,(u,v)=>{const a=u*Math.PI*2,R=d+v*700,e=fbm(Math.cos(a)*4+sd+9,Math.sin(a)*4+v*1.6+9,6);return[Math.sin(a)*R,-60+h*Math.pow(Math.sin(Math.min(1,v*1.02)*1.571),.9)*Math.max(0,.1+1.35*(e-.12)),-Math.cos(a)*R]}));
-  this.mount=new T.Mesh(mergeGeometries(mg),new T.ShaderMaterial({side:2,transparent:true,depthWrite:true,uniforms:{fS:S.sunD,fZ:S.cZ,fH:S.cH,fG:S.cG,fC:S.cS,uSea:{value:0}},vertexShader:'varying vec3 vP,vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 fS,fZ,fH,fG,fC;uniform float uSea;varying vec3 vP,vN;'+FOGFN+`void main(){vec3 d=normalize(vP);vec3 f=fogC(d);float l=length(vP.xz);vec3 n=normalize(vN);if(n.y<0.)n=-n;float s=max(dot(n,fS),0.);vec3 c=mix(fZ,fH,.35)*(.30+.35*n.y)+fC*s*.10;gl_FragColor=vec4(mix(c,f,mix(.55,.86,smoothstep(1500.,3000.,l))+.25*exp(-max(d.y,0.)*22.)*.5),mix(1.,smoothstep(-.38,-.02,d.x),uSea));\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`}));this.mount.frustumCulled=false;this.mount.renderOrder=-5;G.add(this.mount);
+  this.mount=new T.Mesh(mergeGeometries(mg),new T.ShaderMaterial({side:2,transparent:true,depthWrite:true,uniforms:{fS:S.sunD,fZ:S.cZ,fH:S.cH,fG:S.cG,fC:S.cS,uSea:{value:0}},vertexShader:'varying vec3 vP,vN;void main(){vP=position;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 fS,fZ,fH,fG,fC;uniform float uSea;varying vec3 vP,vN;'+FOGFN+`void main(){vec3 d=normalize(vP);vec3 f=fogC(d);float l=length(vP.xz);vec3 n=normalize(vN);if(n.y<0.)n=-n;float s=max(dot(n,fS),0.);vec3 c=mix(fZ,fH,.72)*(.36+.35*n.y)+fC*s*.10;gl_FragColor=vec4(mix(c,f,mix(.55,.86,smoothstep(1500.,3000.,l))+.25*exp(-max(d.y,0.)*22.)*.5),mix(1.,smoothstep(-.38,-.02,d.x),uSea));\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`}));this.mount.frustumCulled=false;this.mount.renderOrder=-5;G.add(this.mount);
  }
  reset(){this.map.fill(null);for(const c of this.ch||[])c&&this.freeChunk(c);this.ch=new Array(this.slots).fill(null)}
  freeChunk(c){for(const m of c){m.removeFromParent();m.geometry.dispose()}}

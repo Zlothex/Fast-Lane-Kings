@@ -6,6 +6,9 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 
 ## İçindekiler
 
+- **Serbest gezinti:** açık harita, GPS, benzinlik, tamirci, yarış noktaları, radarlar, 15 gizli taç
+- **Araba galerisi:** salonda gez, incele, 90 saniye test sürüşü yap, satın al
+- **Tam oyun kolu desteği:** menüler dahil, titreşim ve tuş ayarı
 - **Kariyer:** 12 yarış, 7 rakip
 - **Sonsuz yol:** trafik, gece-gündüz döngüsü, değişen hava ve bölgeler
 - **Polisten kaç:** her kaçışta zorlaşan kovalamaca
@@ -27,6 +30,9 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 | C | Kamera |
 | R | Arkaya bak |
 | H | Korna |
+| E | Etkileşim |
+| M | Harita |
+| T | Yola dön |
 | P / Esc | Duraklat |
 
 ## Geliştirme
