@@ -1,9 +1,9 @@
 // Gizli kod: "buneya" her ekranda yazılabilir, telefonda Ayarlar bölümünden girilir
-import {CARS,PF,L,save,money} from './data.js';
+import {CARS,PF,MODK,L,save,money} from './data.js';
 export const CODE='buneya',CASH=99999999;
-const MODS=[3,3,5,5].flatMap((n,k)=>Array.from({length:n},(_,i)=>['rim','sp','tint','neon'][k]+(i+1)));
+const MODS=()=>MODK.flatMap((k,i)=>L('modo')[i].slice(1).map((_,v)=>k+(v+1)));
 export function unlockAll(g,ui){
- for(const d of save.both()){d.money=Math.max(d.money,CASH);d.cars=[...new Set([...d.cars,...CARS.map(c=>c.id)])];d.mo=d.mo||{};for(const c of CARS){d.pf[c.id]=Object.fromEntries(PF.map(([k])=>[k,3]));d.mo[c.id]=[...MODS]}d.free=1}
+ for(const d of save.both()){d.money=Math.max(d.money,CASH);d.cars=[...new Set([...d.cars,...CARS.map(c=>c.id)])];d.mo=d.mo||{};for(const c of CARS){d.pf[c.id]=Object.fromEntries(PF.map(([k])=>[k,3]));d.mo[c.id]=MODS()}d.free=1}
  save.put();
  if(g.p&&!g.trial){ui.fresh_();g.p.nitro=1}
  document.querySelectorAll('.hd .cash,.cash.tr,.mid>.cash,.sw>.cash').forEach(e=>e.textContent=money(save.d.money));

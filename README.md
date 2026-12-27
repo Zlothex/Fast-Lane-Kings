@@ -1,4 +1,4 @@
-# Fast Lane Kings
+# Fast Lane Kings: Ultimate Edition
 
 Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefonda dokunmatik tuşlarla oynanır. Kurulum gerekmez.
 
@@ -29,6 +29,11 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Modifiye:** renk, jant, rüzgârlık, cam filmi, alt neon, plaka yazısı, güçlendirme
 - **İkinci el pazarı:** arabanı sat, her gün değişen fırsatları yakala
 - **4 kamera:** takip, uzak, kokpit (FPS), kaput
+- **Vites:** otomatik ya da manuel (Z / X, oyun kolunda LB / RB, telefonda ekran düğmeleri); güçlü kalkışta patinaj
+- **Ayar:** süspansiyon, araç yüksekliği, dört lastik türü, gövde kitleri
+- **Beş çete ve bölgeler:** patronu yenince bölge senin olur, yarış kazancın artar
+- **İtibar ve şehir şampiyonası:** beş çeteyi yenince açılan dört yarışlık kupa
+- **Aranma seviyesi:** kovalamaca uzadıkça artar, barikat ve helikopter gelir; dükkânlarda saklanılır
 - İnternet olmadan oynanır: bir kez açıldıktan sonra cihazda kalır
 - Türkçe ve İngilizce, ilerleme tarayıcıda saklanır, dosyaya yedeklenebilir
 
@@ -47,6 +52,7 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 | E | Etkileşim |
 | M | Harita |
 | T | Yola dön |
+| Z / X | Vites düşür / yükselt (manuel) |
 | P / Esc | Duraklat |
 
 ## Geliştirme
