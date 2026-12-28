@@ -1,19 +1,17 @@
 export const CARS=[
- {id:'coupe',name:'Ember GT',price:0,vmax:262,acc:7.6,grip:.62,armor:.5,color:'#a00a12'},
- {id:'hatch',name:'Pico RS',price:9000,vmax:246,acc:8.3,grip:.80,armor:.42,color:'#e0a008'},
- {id:'suv',off4:1,name:'Nomad X',price:18000,vmax:252,acc:7.4,grip:.56,armor:.92,color:'#23404a'},
- {id:'muscle',name:'Brutus V8',price:32000,vmax:290,acc:9.6,grip:.52,armor:.72,color:'#101216'},
- {id:'sedan',name:'Regal S',price:48000,vmax:300,acc:9.2,grip:.72,armor:.62,color:'#c9ccd0'},
- {id:'classic',name:'Florabel 62',price:14000,vmax:196,acc:5.6,grip:.48,armor:.6,color:'#0e7a6a'},
- {id:'mini',name:'Mavi Dolmuş',price:16000,vmax:188,acc:5.2,grip:.46,armor:.95,color:'#1466b8'},
- {id:'pickup',off4:1,name:'Grizzle T6',price:24000,vmax:226,acc:7.2,grip:.54,armor:1.0,color:'#d4501a'},
- {id:'rally',off4:1,name:'Dirtstar R4',price:36000,vmax:254,acc:10.2,grip:.95,armor:.6,color:'#c9ccd0'},
- {id:'cabrio',name:'Soleya',price:42000,vmax:284,acc:9.0,grip:.70,armor:.45,color:'#e0a008'},
- {id:'electric',ev:1,name:'Voltura E',price:62000,vmax:276,acc:12.4,grip:.74,armor:.66,color:'#f2f1ec'},
- {id:'bk0',kind:'cabrio',boss:1,name:'Martı',price:52000,vmax:296,acc:10.2,grip:.78,armor:.6,color:'#0e7a6a'},{id:'bk1',kind:'electric',boss:1,name:'Baykuş',price:74000,vmax:302,acc:13.2,grip:.8,armor:.7,color:'#4b1f7a'},{id:'bk2',kind:'rally',off4:1,boss:1,name:'Kartal',price:78000,vmax:296,acc:12.0,grip:1.02,armor:.75,color:'#1466b8'},{id:'bk3',kind:'hyper',boss:1,name:'Akrep Kral',price:140000,vmax:366,acc:12.8,grip:.94,armor:.65,color:'#101216'},
- {id:'bk4',kind:'classic',boss:1,name:'Paslı Kaplan',price:8000,vmax:216,acc:7.0,grip:.6,armor:.6,color:'#d4501a'},
- {id:'hyper',name:'Zenith One',price:95000,vmax:348,acc:11.6,grip:.88,armor:.5,color:'#1466b8'},
- {id:'hurda',name:'Hurda 84',price:900,vmax:165,acc:5.0,grip:.44,armor:.5,color:'#a3a888'},{id:'pratik',kind:'hatch',name:'Pratik 1.2',price:3800,vmax:188,acc:6.0,grip:.58,armor:.42,color:'#c9ccd0'},{id:'yayla',kind:'sedan',name:'Yayla 1600',price:6800,vmax:206,acc:6.6,grip:.56,armor:.55,color:'#23404a'}];
+ {id:'coupe',cls:'drift',name:'Ember GT',price:0,vmax:262,acc:7.6,grip:.62,armor:.5,color:'#a00a12'},
+ {id:'suv',cls:'off',off4:1,name:'Nomad X',price:18000,vmax:252,acc:7.4,grip:.56,armor:.92,color:'#23404a'},
+ {id:'muscle',cls:'drift',name:'Brutus V8',price:32000,vmax:290,acc:9.6,grip:.52,armor:.72,color:'#101216'},
+ {id:'sedan',cls:'speed',name:'Regal S',price:48000,vmax:300,acc:9.2,grip:.72,armor:.62,color:'#c9ccd0'},
+ {id:'classic',cls:'heavy',name:'Florabel 62',price:14000,vmax:196,acc:5.6,grip:.48,armor:.6,color:'#0e7a6a'},
+ {id:'mini',cls:'heavy',name:'Mavi Dolmuş',price:16000,vmax:188,acc:5.2,grip:.46,armor:.95,color:'#1466b8'},
+ {id:'rally',cls:'off',off4:1,name:'Dirtstar R4',price:36000,vmax:254,acc:10.2,grip:.95,armor:.6,color:'#c9ccd0'},
+ {id:'cabrio',cls:'drift',name:'Soleya',price:42000,vmax:284,acc:9.0,grip:.70,armor:.45,color:'#e0a008'},
+ {id:'electric',cls:'speed',ev:1,name:'Voltura E',price:62000,vmax:276,acc:12.4,grip:.74,armor:.66,color:'#f2f1ec'},
+ {id:'bk0',cls:'drift',kind:'cabrio',boss:1,name:'Martı',price:52000,vmax:296,acc:10.2,grip:.78,armor:.6,color:'#0e7a6a'},{id:'bk1',cls:'speed',kind:'electric',boss:1,name:'Baykuş',price:74000,vmax:302,acc:13.2,grip:.8,armor:.7,color:'#4b1f7a'},{id:'bk2',cls:'off',kind:'rally',off4:1,boss:1,name:'Kartal',price:78000,vmax:296,acc:12.0,grip:1.02,armor:.75,color:'#1466b8'},{id:'bk3',cls:'speed',kind:'hyper',boss:1,name:'Akrep Kral',price:140000,vmax:366,acc:12.8,grip:.94,armor:.65,color:'#101216'},
+ {id:'bk4',cls:'heavy',kind:'classic',boss:1,name:'Paslı Kaplan',price:8000,vmax:216,acc:7.0,grip:.6,armor:.6,color:'#d4501a'},
+ {id:'hyper',cls:'speed',name:'Zenith One',price:95000,vmax:348,acc:11.6,grip:.88,armor:.5,color:'#1466b8'},
+ {id:'hurda',cls:'heavy',name:'Hurda 84',price:900,vmax:165,acc:5.0,grip:.44,armor:.5,color:'#a3a888'},{id:'pratik',cls:'drift',kind:'hatch',name:'Pratik 1.2',price:3800,vmax:188,acc:6.0,grip:.58,armor:.42,color:'#c9ccd0'},{id:'yayla',cls:'heavy',kind:'sedan',name:'Yayla 1600',price:6800,vmax:206,acc:6.6,grip:.56,armor:.55,color:'#23404a'}];
 // kariyerde kaçıncı bölümde satılır, varsayılan arabanın kariyer fiyatı
 const ST={hurda:0,pratik:0,yayla:0,hatch:1,classic:1,mini:1,suv:1,pickup:1,coupe:2,muscle:2,rally:2,cabrio:2,sedan:3,electric:3,hyper:4};for(const c of CARS)c.st=ST[c.id]??0;CARS[0].cp=27000;
 export const priceOf=c=>save.car?(c.cp||c.price):c.price;
@@ -23,7 +21,9 @@ export const MODK=['rim','sp','tint','neon','kit','ride','tyre'];
 export const perf=(c,f={})=>{const v=k=>f[k]||0;return{vmax:c.vmax*(1+.028*v('en')+.018*v('ge')+.012*v('tu')),acc:c.acc*(1+.05*v('en')+.065*v('tu')+.04*v('ge')+.03*v('we')),grip:c.grip+.06*v('ti')+.02*v('we')+.025*v('su'),brk:1+.12*v('br'),nk:1+.22*v('ni'),arm:c.armor+.15*v('ar')}};
 export const partPrice=(c,k,l)=>Math.round((420+Math.max(c.cp||0,c.price||7000)*.034)*PF.find(e=>e[0]===k)[1]*[1,2.1,4.2][l]/50)*50;
 // her arabanın motor sesi ve kokpiti
-export const SND={hurda:{f:[75,180,50],r:3.2,n:2,g:.86},coupe:{f:[95,210,70],r:1,n:4,g:1},hatch:{f:[130,330,95],r:.8,n:2,g:1.25,turbo:1},suv:{f:[80,170,58],r:1.2,n:3,g:.82},muscle:{f:[62,140,46],r:2.4,n:4,g:.80},sedan:{f:[110,250,85],r:.4,n:6,g:1.02},hyper:{f:[170,420,130],r:.35,n:5,g:1.42},pickup:{f:[58,130,44],r:1.8,n:3,g:.74},classic:{f:[120,270,60],r:2.8,n:2,g:.95},cabrio:{f:[105,260,80],r:.9,n:4,g:1.12},rally:{f:[125,350,80],r:1.7,n:2,g:1.3,turbo:1},electric:{ev:1},mini:{f:[70,150,50],r:1.6,n:2,g:.76}};
+export const SND={hurda:{f:[75,180,50],r:3.2,n:2,g:.86},coupe:{f:[95,210,70],r:1,n:4,g:1},hatch:{f:[130,330,95],r:.8,n:2,g:1.25,turbo:1},suv:{f:[80,170,58],r:1.2,n:3,g:.82},muscle:{f:[62,140,46],r:2.4,n:4,g:.80},sedan:{f:[110,250,85],r:.4,n:6,g:1.02},hyper:{f:[170,420,130],r:.35,n:5,g:1.42},pickup:{f:[58,130,44],r:1.8,n:3,g:.74},classic:{f:[120,270,60],r:2.8,n:2,g:.95},cabrio:{f:[105,260,80],r:.9,n:4,g:1.12},rally:{f:[125,350,80],r:1.7,n:2,g:1.3,turbo:1},electric:{ev:1},mini:{f:[70,150,50],r:1.6,n:2,g:.76},
+ // 3.1: aynı gövdeyi paylaşan arabalara kendi motor sesi
+ pratik:{f:[118,300,88],r:1.1,n:2,g:1.15},yayla:{f:[90,200,64],r:2.1,n:4,g:.9},bk0:{f:[112,285,86],r:.7,n:6,g:1.2},bk1:{ev:1},bk2:{f:[135,380,90],r:2.2,n:2,g:1.38,turbo:1},bk3:{f:[150,390,112],r:1.4,n:5,g:1.35},bk4:{f:[66,150,46],r:3.4,n:4,g:.82}};
 export const CKP={hurda:{s:[.35,.45,.30],d:0x3a2f26,w:3,g:1,noscr:1},coupe:{},hatch:{s:[1.3,.75,.05],w:1,g:1},suv:{s:[.1,.9,.5],d:0x2a2420,g:2},muscle:{s:[1.2,1.2,1.2],d:0x1a1a1c,w:1,g:1,wood:1},sedan:{s:[.25,.55,1.4],d:0x3a2c22,g:0},hyper:{s:[.1,.7,1.5],w:2,g:2},pickup:{s:[1.2,.45,.05],d:0x2c2a26,w:1,g:1},classic:{s:[.7,.55,.35],d:0x4a2c1a,w:3,g:1,wood:1,noscr:1},cabrio:{s:[1.3,.5,.1],d:0x5a2c18,g:0,open:1},rally:{s:[1.2,.1,.05],w:1,g:2,cage:1},electric:{s:[.5,1.1,1.3],d:0x8a8780,w:2,g:2,big:1},mini:{s:[.3,.5,1.2],d:0x2e3136,w:1,g:1,bead:1}};
 export const COLORS=['#a00a12','#e0a008','#d4501a','#1466b8','#0e7a6a','#23404a','#4b1f7a','#c9ccd0','#f2f1ec','#101216'];
 // r: bölge, m: zaman
@@ -83,9 +83,11 @@ export const num=n=>Math.round(n).toLocaleString(lang.i?'en-US':'tr-TR');
 export const money=n=>Math.round(n).toLocaleString(lang.i?'en-US':'tr-TR')+' $';
 const KEY='flk1',KC='flk1c';const def=()=>({money:3000,cars:['coupe'],car:'coupe',col:{},pf:{},ev:{},best:0,esc:0,cfg:{}}),defc=()=>({money:500,cars:['hurda'],car:'hurda',col:{},pf:{},ev:{},best:0,esc:0,stg:0,out:{},fuel:{hurda:55},hp:{hurda:70},dirt:{hurda:.3},tod:'sunset',ms:{},t0:Date.now()});
 const num_=v=>Number.isFinite(v);
-const norm=(s,b,c0)=>{if(!s||typeof s!=='object')return null;const d={...b,...s,cfg:s.cfg&&typeof s.cfg==='object'?s.cfg:{}};if(!Array.isArray(d.cars))d.cars=[c0];d.cars=[...new Set(d.cars.filter(i=>CARS.some(c=>c.id===i)))];if(!d.cars.length)d.cars=[c0];if(!d.cars.includes(d.car))d.car=d.cars[0];d.money=num_(d.money)?Math.min(1e12,Math.max(0,d.money)):0;for(const k of['col','pf','ev'])if(!d[k]||typeof d[k]!=='object')d[k]={};if(d.up){for(const id in d.up){const u=d.up[id],m=v=>Math.min(3,Math.ceil((v||0)*.6));if(Array.isArray(u)&&!d.pf[id])d.pf[id]={en:m(u[0]),tu:m(u[0]),ni:m(u[1]),ti:m(u[2]),ar:m(u[3])}}delete d.up}clean(d);return d};
+// galeriden çıkarılan arabalar: elinde olana parası geri verilir
+const GONE={hatch:9000,pickup:24000};
+const norm=(s,b,c0)=>{if(!s||typeof s!=='object')return null;const d={...b,...s,cfg:s.cfg&&typeof s.cfg==='object'?s.cfg:{}};if(!Array.isArray(d.cars))d.cars=[c0];for(const i of d.cars)if(GONE[i]&&num_(d.money)){d.money+=GONE[i]}d.cars=[...new Set(d.cars.filter(i=>CARS.some(c=>c.id===i)))];if(!d.cars.length)d.cars=[c0];if(!d.cars.includes(d.car))d.car=d.cars[0];d.money=num_(d.money)?Math.min(1e12,Math.max(0,d.money)):0;for(const k of['col','pf','ev'])if(!d[k]||typeof d[k]!=='object')d[k]={};if(d.up){for(const id in d.up){const u=d.up[id],m=v=>Math.min(3,Math.ceil((v||0)*.6));if(Array.isArray(u)&&!d.pf[id])d.pf[id]={en:m(u[0]),tu:m(u[0]),ni:m(u[1]),ti:m(u[2]),ar:m(u[3])}}delete d.up}clean(d);return d};
 // bozuk ya da elle değiştirilmiş kayıtları güvenli değerlere çeker
-const obj=v=>v&&typeof v==='object'&&!Array.isArray(v),int=(v,m)=>Number.isInteger(v)&&v>=0&&v<=m?v:0;const clean=d=>{for(const id in d.pf){const f=obj(d.pf[id])?d.pf[id]:{};d.pf[id]=Object.fromEntries(PF.map(([k])=>[k,int(f[k],3)]).filter(e=>e[1]))}for(const k of['mod','mo','fuel','hp','dirt'])if(d[k]!==undefined&&!obj(d[k]))delete d[k];for(const id in d.mod||{}){const m=obj(d.mod[id])?d.mod[id]:{};d.mod[id]=m;MODK.forEach((k,i)=>{if(m[k]!==undefined)m[k]=int(m[k],t.modo[0][i].length-1)});if(m.fin!==undefined)m.fin=int(m.fin,4);if(m.plate!==undefined)m.plate=String(m.plate).slice(0,9)}for(const id in d.mo||{})if(!Array.isArray(d.mo[id]))delete d.mo[id];d.rep=num_(d.rep)?Math.max(0,d.rep):0;const c=d.cup;if(c&&!(Number.isInteger(c.i)&&c.i>=0&&c.i<4&&Array.isArray(c.pts)&&c.pts.length===8&&c.pts.every(num_)))d.cup=null};
+const obj=v=>v&&typeof v==='object'&&!Array.isArray(v),int=(v,m)=>Number.isInteger(v)&&v>=0&&v<=m?v:0;const clean=d=>{for(const id in d.pf){const f=obj(d.pf[id])?d.pf[id]:{};d.pf[id]=Object.fromEntries(PF.map(([k])=>[k,int(f[k],3)]).filter(e=>e[1]))}for(const k of['mod','mo','fuel','hp','dirt','mk'])if(d[k]!==undefined&&!obj(d[k]))delete d[k];for(const id in d.mod||{}){const m=obj(d.mod[id])?d.mod[id]:{};d.mod[id]=m;MODK.forEach((k,i)=>{if(m[k]!==undefined)m[k]=int(m[k],t.modo[0][i].length-1)});if(m.fin!==undefined)m.fin=int(m.fin,4);if(m.plate!==undefined)m.plate=String(m.plate).slice(0,9)}for(const id in d.mk||{})if(!num_(d.mk[id])||d.mk[id]<0)delete d.mk[id];for(const id in d.mo||{})if(!Array.isArray(d.mo[id]))delete d.mo[id];d.rep=num_(d.rep)?Math.max(0,d.rep):0;const c=d.cup;if(c&&!(Number.isInteger(c.i)&&c.i>=0&&c.i<4&&Array.isArray(c.pts)&&c.pts.length===8&&c.pts.every(num_)))d.cup=null};
 const get_=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 export const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 export const save={d:def(),f:null,c:null,car:false,

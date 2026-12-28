@@ -25,7 +25,7 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Sonsuz yol:** trafik, gece-gündüz döngüsü; yağmur, kar, sis ve fırtına; köprüler ve tüneller
 - **Polisten kaç:** barikat, çivili şerit ve helikopterle zorlaşan kovalamaca
 - **4 bölge:** sahil, şehir, dağ, çöl
-- **15 markasız araba:** her birinin kendi motor sesi ve kokpiti var
+- **13 markasız araba (Pico RS ve Grizzle T6 3.1'de çıkarıldı, sahiplerine para iadesi yapılır):** her birinin kendi motor sesi ve kokpiti var
 - **Modifiye:** renk, jant, rüzgârlık, cam filmi, alt neon, plaka yazısı, güçlendirme
 - **İkinci el pazarı:** arabanı sat, her gün değişen fırsatları yakala
 - **4 kamera:** takip, uzak, kokpit (FPS), kaput
@@ -34,6 +34,12 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Beş çete ve bölgeler:** patronu yenince bölge senin olur, yarış kazancın artar
 - **İtibar ve şehir şampiyonası:** beş çeteyi yenince açılan dört yarışlık kupa
 - **Aranma seviyesi:** kovalamaca uzadıkça artar, barikat ve helikopter gelir; dükkânlarda saklanılır
+- **3.1: araba sınıfları** (drift, hız, arazi, ağır), galeride iki arabayı karşılaştırma, ustalık seviyesi ve usta altını boyası, sınıf yarışları
+- **3.1: ilk açılışta 1 dakikalık alıştırma**, yeni ekranlarda kısa ipuçları, serbest gezintide sıradaki hedef ve yön oku
+- **3.1: zorluk** (kolay, normal, zor) ve **sürüş yardımı**
+- **3.1: sürüş hissi:** sertliğe göre çarpma sarsıntısı, kopan tampon, nitroda hız çizgileri, kıl payında ağır çekim, rakibin arkasında hava koridoru
+- **3.1: arkadaşla kapış:** hayalet kodu, drift meydan okuması kodu, günün yarışı, aynı telefonda sırayla kapışma, sonucu resim olarak paylaşma
+- **3.1: telefon ayarları:** 30 kare pil modu, kare hızı göstergesi, az uzak detay, düğme boyutu, sol el yerleşimi, ilk yarışta otomatik grafik ayarı
 - İnternet olmadan oynanır: bir kez açıldıktan sonra cihazda kalır
 - Türkçe ve İngilizce, ilerleme tarayıcıda saklanır, dosyaya yedeklenebilir
 

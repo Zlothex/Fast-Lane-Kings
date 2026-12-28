@@ -7,6 +7,7 @@ import {at,heading,LANES,dcy} from './track.js';
 import {CARS,EVX,BOSS,QUEST,L,lang,save,money,today} from './data.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const SC=new T.Vector3;const GK='flk1g';let GH=null;const ghosts=()=>{if(!GH)try{GH=JSON.parse(localStorage.getItem(GK))||{}}catch(e){GH={}}return GH};
+export const ghostDB=()=>ghosts(),ghostPut=()=>{try{localStorage.setItem(GK,JSON.stringify(ghosts()));return true}catch(e){return false}};
 export const cleared=()=>Object.values(save.d.ev).filter(e=>e&&e.k<=3).length;
 export const limits=o=>o.t==='time'?[o.len/60+5,o.len/53+7,o.len/45+9]:o.t==='drift'?[o.len*1.45,o.len*.9,o.len*.5].map(v=>Math.round(v/50)*50):o.t==='trap'?[1010,900,780]:o.t==='traf'?[14,9,4]:null;
 export class Extra{
