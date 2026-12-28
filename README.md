@@ -25,7 +25,7 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Sonsuz yol:** trafik, gece-gündüz döngüsü; yağmur, kar, sis ve fırtına; köprüler ve tüneller
 - **Polisten kaç:** barikat, çivili şerit ve helikopterle zorlaşan kovalamaca
 - **4 bölge:** sahil, şehir, dağ, çöl
-- **13 markasız araba (Pico RS ve Grizzle T6 3.1'de çıkarıldı, sahiplerine para iadesi yapılır):** her birinin kendi motor sesi ve kokpiti var
+- **14 markasız araba (Pico RS ve Grizzle T6 3.1'de çıkarıldı, sahiplerine para iadesi yapılır):** her birinin kendi motor sesi ve kokpiti var
 - **Modifiye:** renk, jant, rüzgârlık, cam filmi, alt neon, plaka yazısı, güçlendirme
 - **İkinci el pazarı:** arabanı sat, her gün değişen fırsatları yakala
 - **4 kamera:** takip, uzak, kokpit (FPS), kaput
@@ -34,6 +34,8 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Beş çete ve bölgeler:** patronu yenince bölge senin olur, yarış kazancın artar
 - **İtibar ve şehir şampiyonası:** beş çeteyi yenince açılan dört yarışlık kupa
 - **Aranma seviyesi:** kovalamaca uzadıkça artar, barikat ve helikopter gelir; dükkânlarda saklanılır
+- **3.2: telefonda akıcılık:** telefonlar varsayılan olarak hafif grafikle açılır, şaderler yükleme ekranında derlenir (oyunda takılma olmaz), sisin arkasındaki yer ve yollar çizilmez
+- **3.2: yeni gövdeler:** Yayla 1600 artık 70'lerin kutu sedanı, yeni yerli elektrikli SUV Çınar E; patron arabaları Martı, Baykuş, Akrep Kral ve Paslı Kaplan kendi gövdelerine kavuştu
 - **3.1: araba sınıfları** (drift, hız, arazi, ağır), galeride iki arabayı karşılaştırma, ustalık seviyesi ve usta altını boyası, sınıf yarışları
 - **3.1: ilk açılışta 1 dakikalık alıştırma**, yeni ekranlarda kısa ipuçları, serbest gezintide sıradaki hedef ve yön oku
 - **3.1: zorluk** (kolay, normal, zor) ve **sürüş yardımı**

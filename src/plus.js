@@ -63,7 +63,12 @@ export function install(g,ui,inp){
  // ===== 1-5: telefonda akıcılık =====
  // uzak ağaç ve çalılar daha yakında biter, sis biraz öne gelir
  const applyFar=()=>{const low=cfg().far===1,base=[455,650,850][g.q]??650;S.far.value=base*(low?.72:1);const each=o=>{if(!o)return;for(const k in o.pools||o.pl||{}){const q=(o.pools||o.pl)[k];if(q.lim0===undefined)q.lim0=q.lim;q.lim=low?Math.min(q.lim0,S.far.value*.86):q.lim0;q.dirty=true}};each(g.world);each(g.roam)};
- const setQ=g.setQ.bind(g);g.setQ=q=>{setQ(q);applyFar()};const sR=g.startRoam.bind(g);g.startRoam=o=>{sR(o);applyFar()};g.applyFar=applyFar;
+ // uzak yer ve yol parçaları sisin arkasında kalıyor: hiç çizilmesin (telefonda çizim çağrısı ve üçgen sayısı düşer)
+ let cl=null,cr=null,cn=0;const cullList=()=>{const R=g.roam;cr=R;cl=[];if(!R)return;for(const o of R.G.children){if(!o.isMesh||o.isInstancedMesh||!o.frustumCulled||!(o.material===R.tm||o.material===R.rm||o.material===R.jm))continue;const gm=o.geometry;if(!gm.boundingSphere)gm.computeBoundingSphere();if(!gm.boundingBox)gm.computeBoundingBox();if(o.material===R.tm&&gm.boundingBox.max.y+o.position.y>14)continue;o.updateMatrixWorld();const c=gm.boundingSphere.center.clone().applyMatrix4(o.matrixWorld);cl.push([o,c.x,c.z,gm.boundingSphere.radius])}};
+ const cull=at=>{if(g.mode!=='roam'||!g.roam){return}if(cr!==g.roam)cullList();const c=at||g.R.cam.position,f=S.far.value*1.02+30;for(const [o,x,z,r] of cl){const d=Math.hypot(x-c.x,z-c.z)-r;o.visible=d<f}};g.cull=cull;
+ // şader derlemeyi yükleme ekranında, sayfayı kilitlemeden yap: oyuna girince takılma olmasın
+ g.precompile=async()=>{const r=g.R.r;if(!r.compileAsync)return;g.busy=true;const hid=[],cnt=[];try{g.scene.traverse(o=>{if(!o.visible&&!o.userData.nowarm){hid.push(o);o.visible=true}if(o.isInstancedMesh&&o.count===0){cnt.push(o);o.count=1}});await Promise.race([r.compileAsync(g.scene,g.R.cam),new Promise(z=>setTimeout(z,9000))])}catch(e){}finally{for(const o of hid)o.visible=false;for(const o of cnt)o.count=0;g.busy=false}};
+ const setQ=g.setQ.bind(g);g.setQ=q=>{setQ(q);applyFar()};const sR=g.startRoam.bind(g);g.startRoam=o=>{sR(o);applyFar();if(g.p)cull({x:g.p.X,z:g.p.Z})};g.applyFar=applyFar;
  const tsz=()=>{const t=$('#touch'),k=[.82,1,1.22][cfg().tsz??1];t.style.setProperty('--u',`calc(min(20vh,11vw)*${k})`);t.classList.toggle('flip',cfg().hand===1)};
  const tUi=ui.touchUi.bind(ui);ui.touchUi=()=>{tUi();tsz()};
  // ilk yarışta kare süresini ölç: telefon zorlanıyorsa bir sonraki menüde grafiği düşür
@@ -160,7 +165,7 @@ export function install(g,ui,inp){
  // ===== kare başına: ustalık, hedef oku, hava koridoru, hız çizgileri, alıştırma =====
  const goalE=$('#goal'),slipE=$('#slip'),spl=$('#spl');let gn=0,gT=null;goalE.onclick=()=>{if(gT&&g.roam&&g.mode==='roam'){g.roam.setDest(gT.ex,gT.ez);ui.toast(L('dest')+' '+gT.lab,'',1600)}};
  const pickGoal=()=>{const R=g.roam,p=g.p;let best=null,bd=1e18;const cl=save.d.ev;for(const r of R.ring){if(r.hide)continue;let want=false,lab='';if(r.cd){want=!((cl[r.cd.id]||{}).k<=3);lab=r.lab?r.lab():''}else if(r.k==='event'&&r.ex_){want=!((cl[r.ex_.id]||{}).k<=3);lab=r.lab()}else if(r.k==='boss'&&r.ex_){want=!((cl[r.ex_.id]||{}).k===1);lab=r.lab()}else if(r.k==='race'&&r.ev!=null){want=!((cl[r.ev]||{}).k<=3);lab=(lang.i?'Race ':'Yarış ')+(r.ev+1)}if(!want)continue;const d=(r.ex-p.X)**2+(r.ez-p.Z)**2+(r.k==='cboss'||r.k==='boss'?4e5:0);if(d<bd){bd=d;best={ex:r.ex,ez:r.ez,lab}}}return best};
- const frame=g.frame.bind(g);g.frame=dt=>{frame(dt);const p=g.p;if(!p)return;stepParts(dt);const run=g.state==='run'&&!g.done,v=Math.abs(p.v);
+ const frame=g.frame.bind(g);g.frame=dt=>{frame(dt);if(++cn%6===0)cull();const p=g.p;if(!p)return;stepParts(dt);const run=g.state==='run'&&!g.done,v=Math.abs(p.v);
   // zorluk: rakip ve polis hızı
   {const f=DF[cfg().diff??1];if(f!==1)for(const o of g.cars)if((o.type==='rival'||o.type==='police')&&!o._df){o._df=1;if(o.vm)o.vm*=f;if(o.acc)o.acc*=f}}
   // ustalık
