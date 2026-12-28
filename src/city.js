@@ -2,11 +2,11 @@
 import {save,lang,L,money} from './data.js';
 // d: harita.js içindeki semt sıraları, b: hızlı yarış patronu, c: kariyer patronu
 export const CREW=[
- {b:'b4',c:'c0z',col:'#ff8a4a',n:['Hurdacılar','Scrappers'],l:['Pasçı Rıza','Rusty Rıza'],d:[1,3,4]},
- {b:'b0',c:'c1z',col:'#4fd6e8',n:['Dalgacılar','Wave Riders'],l:['Martı','Gull'],d:[5,6,7,8,9,10]},
+ {b:'b4',c:'c0z',col:'#ff8a4a',n:['Hurdacılar','Scrappers'],l:['Pasçı Rıza','Rusty Rıza'],d:[5,6,8,21]},
+ {b:'b0',c:'c1z',col:'#4fd6e8',n:['Dalgacılar','Wave Riders'],l:['Martı','Gull'],d:[1,3,9,22,23,24]},
  {b:'b1',c:'c2z',col:'#c99bff',n:['Gece Kuşları','Night Birds'],l:['Baykuş','Owl'],d:[0,2]},
- {b:'b2',c:'c3z',col:'#8fe08a',n:['Zirve Ekibi','Summit Crew'],l:['Kartal','Eagle'],d:[11,12,13,14]},
- {b:'b3',c:'c4z',col:'#ff7f8e',n:['Akrepler','Scorpions'],l:['Akrep Kral','Scorpion King'],d:[15,16,17,18]}];
+ {b:'b2',c:'c3z',col:'#8fe08a',n:['Zirve Ekibi','Summit Crew'],l:['Kartal','Eagle'],d:[7,15,16,17,18,19,20]},
+ {b:'b3',c:'c4z',col:'#ff7f8e',n:['Akrepler','Scorpions'],l:['Akrep Kral','Scorpion King'],d:[4,10,11,12,13,14]}];
 export const mine=w=>['b','c'].some(k=>(save.d.ev[w[k]]||{}).k===1);
 export const crewAt=i=>CREW.find(w=>w.d.includes(i));
 export const owned=()=>CREW.filter(mine).length;

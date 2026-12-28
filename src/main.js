@@ -1,6 +1,6 @@
 import {CRA,pathOf} from './career.js';import * as MAPX from './map.js';
 import {cheats} from './cheat.js';import {install} from './plus.js';import {crazy} from './crazy.js';import {Game} from './game.js';import {Audio_} from './audio.js';import {Input} from './input.js';import {UI,progress} from './ui.js';import {save,L,lang,CARS,EVX,BOSS} from './data.js';
-export const VERSION='3.2.1';
+export const VERSION='4.0.0-onizleme';
 const $=s=>document.querySelector(s);save.load();const cfg=save.d.cfg;lang.i=cfg.lang??((navigator.language||'tr').toLowerCase().startsWith('tr')?0:1);document.documentElement.lang=lang.i?'en':'tr';
 const touch=matchMedia('(pointer:coarse)').matches||/[?&]touch/.test(location.search);const load=$('#load');progress(1,L('load'));$('#rot p').textContent=L('rotate');
 function fatal(){load.classList.add('on','err');load.querySelector('p').textContent=L('nogl')}
