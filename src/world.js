@@ -24,11 +24,11 @@ function roadMat(q){const m=new T.MeshStandardMaterial({color:0xffffff,roughness
  vec3 ac=mix(vec3(1.03,1.,.98),vec3(1.22,1.06,.86),vW4.w);
  diffuseColor.rgb=mix(g*ac,vec3(.72,.70,.65)*(.8+.3*n1.g),l*.92);
  float ed=smoothstep(7.2,8.3,abs(x))*(1.-vW4.y)*step(-.5,vW4.x);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.12,.10,.06),vec3(.34,.23,.13),vW4.w)*(.5+n1.g),ed*smoothstep(.3,.6,n0.g+n1.b*.3));
- float pud=smoothstep(.40,.60,n0.r*.75+n2.r*.35+tr*.05);pudd=pud;rgh=mix(.90-.10*tr-.2*l,mix(.46,.17,pud),uW);diffuseColor.rgb*=mix(1.,mix(.62,.42,pud),uW);
+ float pud=smoothstep(.40,.60,n0.r*.75+n2.r*.35+tr*.05);pudd=pud;rgh=mix(.90-.10*tr-.2*l,mix(.46,.17,pud),uW);diffuseColor.rgb*=mix(1.,mix(.50,.30,pud),uW);diffuseColor.rgb*=mix(1.,.72,uN);
  float snr=uSn*smoothstep(.30,.62,n0.g*.6+n2.r*.5+.38*smoothstep(1.2,.0,abs(abs(lx-1.75)-1.75))+.5*smoothstep(6.4,7.6,abs(x))-tr*.42);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.78,.84)*(.82+.25*n1.g),snr*.93);rgh=mix(rgh,.8,snr);
- float lg=lampG(vR)*vW4.y*uN;`);
+ float lg=lampG(vR)*vW4.y*uN;float lm_=mod(vR.y,32.)-16.;float sk=(exp(-(pow(vR.x-6.2,2.)/3.+lm_*lm_/260.))+exp(-(pow(vR.x+6.2,2.)/3.+lm_*lm_/260.)))*vW4.y*uN*uW*(.35+.65*pud)*(.7+.6*n1.b);`);
  rp(s,'#include <roughnessmap_fragment>','float roughnessFactor=rgh;');
- rp(s,'#include <emissivemap_fragment>','totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.60,.29)*lg*mix(2.0,2.4,uW);');
+ rp(s,'#include <emissivemap_fragment>','totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.60,.29)*lg*mix(2.0,2.4,uW)+vec3(1.,.62,.30)*lg*.075+vec3(1.,.66,.36)*sk*.55;');rp(s,'#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.indirectSpecular*=mix(1.,mix(.55,.16,uN),uW);');
  rp(s,'#include <opaque_fragment>',`if(uR>.01){vec2 sc=gl_FragCoord.xy/rs;sc.x=1.-sc.x;vec3 q=vec3(texture2D(nt,vR*${f(21)}).r,texture2D(nt,vR.yx*${f(25)}+.3).r,0.)-.5,q2=vec3(0.,texture2D(nt,vR*${f(71)}).r,texture2D(nt,vR.yx*${f(79)}+.6).r)-.5;float near=1./(1.+length(vViewPosition)*.05);
  vec3 rc=vec3(0.);float w=0.;float sp=mix(.075,.018,pudd);for(int i=-3;i<=3;i++){float h=float(i)/3.;float ww=exp(-h*h*2.);vec2 o=vec2((q.g*.05+q2.b*.030)*near,h*sp+(q.r*.08+q2.g*.05)*near);rc+=min(texture2D(rf,clamp(sc+o,.002,.998)).rgb,vec3(4.))*ww;w+=ww;}rc/=w;
  float fr=.05+.95*pow(1.-max(dot(normalize(vViewPosition),normal),0.),4.);outgoingLight+=rc*fr*mix(.40,1.,pudd)*uR;}
@@ -84,9 +84,9 @@ function buildMat(){const m=new T.MeshStandardMaterial({color:0xffffff,roughness
  if(vBN.y<.5){float gl=step(.35,sd)*(1.-step(.62,sd));float cw=mix(3.,2.1,gl),fh=3.3;vec2 g=vec2(u/cw+40.5,(vB.y-4.7)/fh);vec2 id=floor(g),q=fract(g);float aa=clamp(1.6-max(fwidth(g.x),fwidth(g.y))*2.2,0.,1.);
   float win=bx(q.x,mix(.20,.045,gl),mix(.80,.955,gl))*bx(q.y,mix(.26,.07,gl),mix(.84,.95,gl))*step(4.7,vB.y);win=mix(.42+gl*.35,win,aa)*step(4.7,vB.y);
   float led=(bx(q.y,.0,.08)+bx(q.y,.93,1.))*aa*(1.-gl);col=wc*(1.+.25*led)*(1.-.18*bx(q.x,.92,1.)*aa);
-  float h=h1(id+sd*37.+side*7.),fl=h1(vec2(id.y,sd*91.));float lit=step(fl>.86?.25:.74,h);float mul=1.-.75*bx(q.x,.485,.515)*aa;float cur=step(h1(id*1.7+sd),.5)*step(.55-.4*h1(id*2.3+sd),1.-q.y);
+  float h=h1(id+sd*37.+side*7.),fl=h1(vec2(id.y,sd*91.));float lit=step(fl>.86?.22:.66,h);float mul=1.-.75*bx(q.x,.485,.515)*aa;float cur=step(h1(id*1.7+sd),.5)*step(.55-.4*h1(id*2.3+sd),1.-q.y);
   vec3 ic=mix(vec3(1.,.66,.33),vec3(.86,.92,1.),step(.86,h1(id+9.*sd)))*(.35+.65*h1(id*3.1+sd))*(.55+.6*q.y)*(1.-.55*cur);
-  col=mix(col,vec3(.018,.024,.032),win*mul);bR=mix(.82,.10,win);bM=win*.25;bE+=ic*mix(.26,lit,aa)*win*mul*uN*.85;
+  col*=mix(1.,.55,uN);col=mix(col,vec3(.018,.024,.032),win*mul);bR=mix(.82,.10,win);bM=win*.25;bE+=ic*mix(.26,lit,aa)*win*mul*uN*1.15;
   if(vB.y<4.7){float pw=3.4;float gx=u/pw+30.5;float pi=floor(gx),px=fract(gx);float sh=step(.28,vS.y);float gw=bx(px,.04,.96)*bx(vB.y,.35,3.55)*sh;float ad=clamp(1.4-fwidth(gx)*2.,0.,1.);
    vec3 sc2=mix(vec3(1.,.74,.42),mix(vec3(.55,.85,1.),vec3(1.,.55,.62),step(.5,fract(sd*7.3))),step(.66,fract(sd*13.7+pi*.31)));float gt=h1(vec2(pi,sd*17.));float sh2=bx(fract((vB.y-.35)/.72),.0,.07)*step(vB.y,3.0);float it=smoothstep(.30,.62,texture2D(nt,vec2(u*.55+gt,floor((vB.y-.35)/.72)*.37+gt)).g)*step(fract((vB.y-.35)/.72),.35+.45*texture2D(nt,vec2(u*.21,gt+floor(vB.y/.72)*.31)).r)*step(vB.y,3.0);float goods=gt<.62?max(sh2,it*.85):.55*smoothstep(.5,.0,abs(px-.5))*step(vB.y,2.4);
    col=mix(wc*.55,vec3(.02),gw);bR=mix(.7,.08,gw);bE+=sc2*(step(.12,gt)*.9+.1)*(.6+.5*gt)*gw*(.12+.75*pow(smoothstep(.2,3.6,vB.y),1.4))*(1.-goods*.62*ad)*(uN*.95+.02);

@@ -34,6 +34,9 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Beş çete ve bölgeler:** patronu yenince bölge senin olur, yarış kazancın artar
 - **İtibar ve şehir şampiyonası:** beş çeteyi yenince açılan dört yarışlık kupa
 - **Aranma seviyesi:** kovalamaca uzadıkça artar, barikat ve helikopter gelir; dükkânlarda saklanılır
+- **3.3: yeni görünüm:** karanlık garaj stüdyosu, modern menüler ve ekranlar, gece daha koyu binalar ve daha çok yanan pencere, yağmurda koyu ıslak asfalt ve lamba yansımaları, daha sönük yarış halkaları
+- **3.3: dükkânlara içeri sürerek girilir** (modifiye, boya, performans, tamir)
+- **3.3: kazada tampon ve kaput kopar**, arabada da eksik görünür; tamirde geri gelir
 - **3.2: telefonda akıcılık:** telefonlar varsayılan olarak hafif grafikle açılır, şaderler yükleme ekranında derlenir (oyunda takılma olmaz), sisin arkasındaki yer ve yollar çizilmez
 - **3.2: yeni gövdeler:** Yayla 1600 artık 70'lerin kutu sedanı, yeni yerli elektrikli SUV Çınar E; patron arabaları Martı, Baykuş, Akrep Kral ve Paslı Kaplan kendi gövdelerine kavuştu
 - **3.1: araba sınıfları** (drift, hız, arazi, ağır), galeride iki arabayı karşılaştırma, ustalık seviyesi ve usta altını boyası, sınıf yarışları

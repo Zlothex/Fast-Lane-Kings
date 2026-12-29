@@ -3,7 +3,7 @@ import * as T from 'three';
 import {noiseTex,lerp} from './util.js';
 const v=a=>new T.Vector3(...a);
 const MOOD={
- sunset:{sun:[-.30,.125,-1],cZ:[.105,.19,.40],cH:[.78,.50,.40],cG:[1.75,.72,.24],cS:[1.6,.78,.32],st:0,sunC:[1,.44,.16],sunI:4.2,hs:[.27,.37,.60],hg:[.07,.042,.03],hi:1.15,den:.00105,exp:.86,night:0},
+ sunset:{sun:[-.30,.125,-1],cZ:[.105,.19,.40],cH:[.78,.50,.40],cG:[1.75,.72,.24],cS:[1.6,.78,.32],st:0,sunC:[1,.44,.16],sunI:4.2,hs:[.27,.37,.60],hg:[.07,.042,.03],hi:1.15,den:.00105,exp:.82,night:0},
  day:{sun:[-.55,.80,-.45],cZ:[.09,.235,.58],cH:[.50,.64,.78],cG:[.66,.70,.74],cS:[1.0,.92,.74],st:0,sunC:[1,.88,.72],sunI:4.3,hs:[.40,.55,.80],hg:[.16,.13,.09],hi:1.25,den:.00080,exp:.74,night:0},
  night:{sun:[.45,.5,-1],cZ:[.006,.010,.024],cH:[.050,.045,.065],cG:[.10,.07,.06],cS:[.02,.03,.05],st:.5,sunC:[.27,.43,1],sunI:.24,hs:[.023,.036,.08],hg:[.02,.013,.008],hi:.75,den:.0019,exp:1.15,night:1}};
 export const S={sunD:{value:v([0,1,0])},cZ:{value:v([0,0,0])},cH:{value:v([0,0,0])},cG:{value:v([0,0,0])},cS:{value:v([0,0,0])},st:{value:0},cov:{value:0},nt:{value:null},den:{value:.001},far:{value:800},

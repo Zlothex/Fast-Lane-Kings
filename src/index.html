@@ -61,6 +61,32 @@ table.cmp{border-collapse:collapse;font-size:15px;width:100%}table.cmp th,table.
 @media(max-height:480px){#ui{padding-top:calc(10px + var(--st));padding-bottom:calc(8px + var(--sb))}.left{gap:5px;width:min(560px,66vw)}.logo span{display:inline;font-size:.82em;margin-right:.22em}.logo b{font-size:1em}.logo small{display:inline;font-size:.38em;margin:0 0 0 .6em}.logo{font-size:36px}nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mi,.mi:last-child{border:1px solid var(--ln);border-radius:8px;padding:6px 12px}.mi:not(.p){background:rgba(20,10,30,.72)}.mi small{font-size:12px;line-height:1.2}.mi:hover{padding-left:12px}.cp{font-size:11px}.lk{padding:4px 0;font-size:14px}.hd{margin-bottom:8px}.mid{padding:12px 18px;gap:7px;width:min(560px,100%);display:grid;grid-template-columns:1fr 1fr}.mid h2,.mid dl,.mid .rec{grid-column:1/-1;font-size:24px}.mid dl{font-size:14px;grid-template-columns:auto 1fr auto 1fr;gap:3px 14px}.mid .rec{font-size:14px}.b.big{min-height:44px;font-size:16px}.gar{padding:10px 12px;gap:7px;margin:0}.sw h3{font-size:21px}.sw .b{min-height:38px}.co{width:25px;height:25px}.ub{padding:4px 9px}.s-how dl{grid-template-columns:auto 1fr auto 1fr}}
 .mapw{flex-wrap:nowrap}@media(max-aspect-ratio:1/1){.us{grid-template-columns:1fr}.wide{width:100%}.mapw{flex-direction:column;overflow:auto}.mapw canvas{max-width:100%;flex:none}.ml{width:100%;overflow:visible}.s-menu{background:linear-gradient(0deg,rgba(20,10,30,.92) 0,rgba(20,10,30,.6) 50%,transparent 74%)}.left{margin:auto 0 0}.gar{width:100%;margin:auto 0 0}.evs{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}#count.go{animation-duration:.85s!important}#pops div{animation-duration:1.5s!important}}
+
+/* 4.0: modern, koyu cam görünüm (yarış oyunlarından ilhamla, özgün) */
+:root{--ink:#0b0c10;--pn:rgba(12,13,19,.84);--ln:rgba(255,255,255,.13);--dim:#a9adbb;--acc2:#59d0ff}
+body{background:#07080b}
+#ui h1{text-transform:uppercase;letter-spacing:.01em}.logo{letter-spacing:.01em}
+.logo{background:linear-gradient(180deg,#fff 30%,#c9ccd6);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.logo span,.logo b{background:linear-gradient(180deg,#ffe08a,#ffb31f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-menu{background:linear-gradient(90deg,rgba(7,8,11,.92) 0,rgba(7,8,11,.66) 32%,transparent 60%)}
+.mi{background:linear-gradient(90deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:0;border-left:3px solid rgba(255,255,255,.18);margin:0 0 6px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:background .15s,border-color .15s,transform .15s}
+.mi strong{font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",Arial,sans-serif}
+.mi:hover,.mi:focus-visible{border-left-color:var(--sun);background:linear-gradient(90deg,rgba(255,201,74,.18),rgba(255,255,255,.03));transform:translateX(3px)}
+.mi.p{background:linear-gradient(90deg,#ffd35c,#ffa41c);border-left-color:#fff;color:var(--ink);box-shadow:0 0 24px rgba(255,170,40,.28)}
+.mi.p small{color:#3d2a05}
+.b{border-radius:0;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid var(--ln);text-transform:uppercase;letter-spacing:.04em;font-size:14px;padding-left:20px;padding-right:20px}
+.b:hover,.b:focus-visible{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.07));border-color:rgba(255,255,255,.3)}
+.b.p{background:linear-gradient(90deg,#ffd35c,#ffa41c);border-color:transparent;color:var(--ink)}
+.b.s,.sg{text-transform:none}
+.ev{border-radius:0;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:0;border-left:3px solid rgba(255,255,255,.16);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.ev:hover,.ev:focus-visible{border-left-color:var(--sun)}
+.sec{text-transform:uppercase;font-style:italic;letter-spacing:.05em;font-size:18px;color:#fff;border-bottom:1px solid var(--ln);padding-bottom:6px}
+.sec::before{content:"";display:inline-block;width:14px;height:3px;background:var(--sun);margin-right:10px;vertical-align:middle;transform:skewX(-20deg)}
+.lk{text-decoration:none;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;color:var(--dim);border-bottom:1px solid transparent}
+.lk:hover,.lk:focus-visible{color:#fff;border-bottom-color:var(--sun)}
+.gar,.us>.pan,.pan.mid{background:var(--pn);border:1px solid var(--ln);border-top:3px solid var(--sun);border-radius:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#money,.money{font-style:italic;font-weight:800;letter-spacing:.02em}
+.seg{border-radius:0;background:rgba(255,255,255,.04)}.sg.on{background:linear-gradient(90deg,#ffd35c,#ffa41c);color:var(--ink)}.sg:not(.on):hover{background:rgba(255,255,255,.08)}
 </style></head><body><script data-tekrar="her">/*INTRO*/</script><canvas id="c"></canvas>
 <div id="hud"><div id="tl"><div id="h1l"></div><div id="h1"></div><div id="h2"></div><div id="hpw"><div id="hp"></div></div><div id="fw"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v7h1a2 2 0 0 1 2 2v3a1 1 0 0 0 2 0V10l-3-3 1.400-1.400L20 9v8a3 3 0 0 1-5 0v-3h-1v7zM6 5v5h6V5z"/></svg><div><div id="fu"></div></div></div></div><div id="heat"><div id="heatT"></div><div id="escW"><div id="escB"></div></div></div><div id="msg" role="status"><b></b><span></span></div><div id="place"><b></b><span></span></div><div id="drift"></div><div id="pops"></div><div id="spl"></div><div id="fps" style="display:none"></div><div id="goal" style="display:none" role="button" tabindex="-1"><i>▲</i><span></span></div><div id="slip" style="display:none"></div><div id="tut" role="status" style="display:none"><b></b><span></span></div><canvas id="mini" width="130" height="170"></canvas><canvas id="gauge" width="240" height="240"></canvas>
 <div id="tr"><button id="cb" aria-label="Kamera / Camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="pz" aria-label="Duraklat / Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
