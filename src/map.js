@@ -29,6 +29,9 @@ export function riverD(X,Z){let b=1e9,w=1,u=0;for(const R of RIV){const p=R.p;fo
 // ---- bölgeler ve yükseklik ----
 const cw_=(x,y)=>{const dx=Math.max(97-x,0,x-208),dy=Math.max(95-y,0,y-179);return 1-sst(0,9,Math.hypot(dx,dy))};
 export function weights(X,Z){const x=X/U+OX,y=Z/U+OY,c=cw_(x,y),m=sst(196,244,x)*sst(112,84,y)*(1-c),d=sst(205,238,x)*sst(100,124,y)*(1-c)*(1-m);return[Math.max(0,1-c-m-d),c,m,d]}
+// görünüş ağırlıkları: yükseklikler ve yollar aynı kalır, yalnız bitki, toprak ve kar sınırları genişler ve kıvrılır.
+// kar ile çöl hiç yan yana gelmez, arada çayır ve kuru bozkır kalır
+export function look(X,Z){const x=X/U+OX,y=Z/U+OY,c=cw_(x,y),a=(fbm(X*.0036+11,Z*.0036+5,4)-.47)*46,b=(fbm(X*.0044+71,Z*.0044+23,4)-.47)*52,m=sst(190,250,x+a)*sst(113,62,y+b)*(1-c),d=sst(200,262,x+a*.8)*sst(103,147,y+b)*(1-c)*(1-m);return[Math.max(0,1-c-m-d),c,m,d]}
 export const PAD=[];
 export function baseH(X,Z){const x=X/U+OX,y=Z/U+OY,c=cw_(x,y),mw=sst(188,282,x)*sst(112,44,y),dw=sst(205,300,x)*sst(100,150,y);let h=7.5+2.6*Math.sin(X*.0043+1)*Math.cos(Z*.0051)+mw*34+dw*7+8*Math.exp(-((X-172)**2+(Z-667)**2)/32000);h=lerp(h,8,c);const sh=57+7*Math.sin(y*.07)+3*Math.sin(y*.21);const sea=Math.max(sst(sh,sh-13,x),sst(211+3*Math.sin(x*.09),224,y)*(1-sst(210,260,x)*.0));return lerp(h,-13,sea)}
 export function padD(X,Z){let d=1e9;for(const p of PAD){const c=Math.cos(p.yaw),s=Math.sin(p.yaw),dx=X-p.x,dz=Z-p.z,a=Math.abs(dx*c-dz*s)-p.w/2,b=Math.abs(dx*s+dz*c)-p.d/2;d=Math.min(d,Math.hypot(Math.max(a,0),Math.max(b,0)))}return d}

@@ -34,6 +34,14 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Beş çete ve bölgeler:** patronu yenince bölge senin olur, yarış kazancın artar
 - **İtibar ve şehir şampiyonası:** beş çeteyi yenince açılan dört yarışlık kupa
 - **Aranma seviyesi:** kovalamaca uzadıkça artar, barikat ve helikopter gelir; dükkânlarda saklanılır
+- **4.1: motor sesi:** marş, tutuşma, rölanti, gaz, vites geçişi, egzoz patlaması ve kontak kapatma; hepsi oyunda hesaplanır, internetsiz çalışır
+- **4.1: yarışlar sırayla açılır:** haritada aynı anda en çok 3 yarış (kariyerde 2). Biten kaybolur, aynı türün sıradaki yarışı başka yerde çıkar
+- **4.1: yeni arayüz:** tek tasarım dili, garajda sekmeler, parçayı satın almadan arabada görme, parçaya göre dönen kamera
+- **4.1: dokunmatik:** büyük düğmeler, parmağı kaldırmadan sol-sağ ve gaz-nitro arası kayma, dışa bastıkça daha çok kıran direksiyon
+- **4.1:** klasik ibreli 124 gösterge paneli, yarışı anında yeniden başlatma (sağ üst düğme, geri tuşu, kolda yukarı yön tuşu), rakiplerde farklı kaput, rüzgârlık, kit, tavan, şerit ve jant
+- **4.1: hız:** uzak ağaçlar tek çizimde hazır resimle (impostor), ekran dışındaki araçlar hiç çizilmez; daha hafif araba modeli ve gölge, yolda ve kokpite geçerken takılmaya yol açan geç hazırlık kaldırıldı
+- **4.1:** kar ile çöl arasında çayır ve kuru bozkırla doğal geçiş; yollar ve harita aynı
+- Yazı tipi: Archivo (SIL Open Font License 1.1)
 - **4.0: Qulvaris 124:** oyundaki tek araba artık bu; gerçek 3B model, kırmızı rozetli logo, şeffaf camlar ve iç mekân, B direği, alt aksam, egzoz dumanı, QULVARIS plaka
 - **4.0: kaporta modifiyesi:** kaput, tampon, şerit, egzoz, tavan ve far rengi
 - **4.0: arşiv:** diğer arabalar silinmedi. `src/data.js` içindeki `ACTIVE` listesine arabanın kimliği eklenince oyuna ve sahiplerinin garajına geri gelir. Galeriyi açmak için aynı dosyada `GALLERY=true`
