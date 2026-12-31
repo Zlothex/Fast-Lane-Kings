@@ -108,7 +108,7 @@ function buildMat(){const m=new T.MeshStandardMaterial({color:0xffffff,roughness
   col*=mix(1.,.55,uN);col=mix(col,vec3(.018,.024,.032),win*mul);bR=mix(.82,.10,win);bM=win*.25;bE+=ic*mix(.26,lit,aa)*win*mul*uN*1.15;
   if(vB.y<4.7){float pw=3.4;float gx=u/pw+30.5;float pi=floor(gx),px=fract(gx);float sh=step(.28,vS.y);float gw=bx(px,.04,.96)*bx(vB.y,.35,3.55)*sh;float ad=clamp(1.4-fwidth(gx)*2.,0.,1.);
    vec3 sc2=mix(vec3(1.,.74,.42),mix(vec3(.55,.85,1.),vec3(1.,.55,.62),step(.5,fract(sd*7.3))),step(.66,fract(sd*13.7+pi*.31)));float gt=h1(vec2(pi,sd*17.));float sh2=bx(fract((vB.y-.35)/.72),.0,.07)*step(vB.y,3.0);float it=smoothstep(.30,.62,texture2D(nt,vec2(u*.55+gt,floor((vB.y-.35)/.72)*.37+gt)).g)*step(fract((vB.y-.35)/.72),.35+.45*texture2D(nt,vec2(u*.21,gt+floor(vB.y/.72)*.31)).r)*step(vB.y,3.0);float goods=gt<.62?max(sh2,it*.85):.55*smoothstep(.5,.0,abs(px-.5))*step(vB.y,2.4);
-   col=mix(wc*.55,vec3(.02),gw);bR=mix(.7,.08,gw);bE+=sc2*(step(.12,gt)*.9+.1)*(.6+.5*gt)*gw*(.12+.75*pow(smoothstep(.2,3.6,vB.y),1.4))*(1.-goods*.62*ad)*(uN*.95+.02);
+   col=mix(wc*.55,vec3(.02),gw);bR=mix(.7,.08,gw);bE+=sc2*(step(.12,gt)*.9+.1)*(.6+.5*gt)*gw*(.12+.75*pow(smoothstep(.2,3.6,vB.y),1.4))*(1.-goods*.62*ad)*(uN*.80+.17);
    float aw=bx(vB.y,3.6,4.5)*sh;vec3 ac=mix(vec3(.35,.05,.05),mix(vec3(.05,.12,.25),vec3(.04,.18,.10),step(.6,fract(sd*5.1))),step(.33,fract(sd*5.1)));col=mix(col,ac*(.8+.4*step(.5,fract(u*1.2))),aw);}}
  else{col=vec3(.075,.075,.08);bR=.95;}diffuseColor.rgb=col;`);
  rp(s,'#include <roughnessmap_fragment>','float roughnessFactor=bR;');rp(s,'#include <metalnessmap_fragment>','float metalnessFactor=bM;');rp(s,'#include <emissivemap_fragment>','totalEmissiveRadiance+=bE;')};return m}

@@ -8,12 +8,12 @@ const m2=(x,y)=>[(x-OX)*U,(y-OY)*U];
 const mv=(a,b,d)=>a<b?Math.min(b,a+d):Math.max(b,a-d);
 // ---- bölümler ----
 export const STG=[
- {n:['Hurdalık','Scrapyard'],vm:148,acc:4.7,lat:8.0,cars:3,k:['hurda','classic','hatch','mini']},
- {n:['Mahalle','Neighbourhood'],vm:210,acc:7.2,lat:10,cars:3,k:['hatch','classic','sedan','pickup']},
- {n:['Şehir','City'],vm:252,acc:9.0,lat:12,cars:4,k:['coupe','muscle','suv','sedan','hatch']},
- {n:['Dağ ve çöl','Mountain and desert'],vm:290,acc:10.8,lat:13.5,cars:4,k:['rally','cabrio','muscle','electric','coupe']},
- {n:['Zirve','The summit'],vm:335,acc:12.6,lat:15,cars:5,k:['hyper','electric','cabrio','muscle','rally']}];
-if(ONLY)Object.assign(STG[4],{vm:306,acc:12});
+ {n:['Hurdalık','Scrapyard'],vm:125,acc:1.46,lat:8.0,cars:3,k:['hurda','classic','hatch','mini']},
+ {n:['Mahalle','Neighbourhood'],vm:184,acc:3.5,lat:10,cars:3,k:['hatch','classic','sedan','pickup']},
+ {n:['Şehir','City'],vm:232,acc:5.6,lat:12,cars:4,k:['coupe','muscle','suv','sedan','hatch']},
+ {n:['Dağ ve çöl','Mountain and desert'],vm:272,acc:7.4,lat:13.5,cars:4,k:['rally','cabrio','muscle','electric','coupe']},
+ {n:['Zirve','The summit'],vm:300,acc:8.6,lat:15,cars:5,k:['hyper','electric','cabrio','muscle','rally']}];
+if(ONLY)Object.assign(STG[4],{vm:288,acc:8.4});
 export const NEED=5;
 const R_=(s,i,t,p,w,o={})=>({id:'c'+s+i,s,t,p,w,laps:1,...o});
 export const CRA=[
@@ -39,7 +39,7 @@ function wander(r,s,d,len){const o=[];let l0=0;for(let g=0;g<60&&l0<len;g++){let
 const pos=(P,q,o,u={})=>{let f=q/P.ds;if(P.closed)f=((f%P.N)+P.N)%P.N;else f=clamp(f,0,P.N-1.001);const i=f|0,t=f-i,j=P.closed?(i+1)%P.N:i+1;const tx=lerp(P.tx[i],P.tx[j],t),tz=lerp(P.tz[i],P.tz[j],t);u.tx=tx;u.tz=tz;u.x=lerp(P.X[i],P.X[j],t)-tz*o;u.z=lerp(P.Z[i],P.Z[j],t)+tx*o;u.i=i;return u};
 // en yakın yer: q çevresinde arar, tur sayısını korur
 const proj=(P,x,z,q,bk,fw)=>{const i0=Math.round(q/P.ds);let b=1e9,bi=i0;for(let i=i0-bk;i<=i0+fw;i++){if(!P.closed&&(i<0||i>=P.N))continue;const k=P.closed?((i%P.N)+P.N)%P.N:i,d=(P.X[k]-x)**2+(P.Z[k]-z)**2;if(d<b){b=d;bi=i}}const k=P.closed?((bi%P.N)+P.N)%P.N:clamp(bi,0,P.N-1),dx=x-P.X[k],dz=z-P.Z[k];return{q:bi*P.ds+clamp(dx*P.tx[k]+dz*P.tz[k],-P.ds,P.ds),d:Math.sqrt(b),o:-dx*P.tz[k]+dz*P.tx[k]}};
-const GT=[.19,.34,.50,.67,.84,1.02],GM=[1.55,1.3,1.1,.95,.84,.76];
+const GT=[.28,.51,.76,1.02],GM=[1.45,1.18,.98,.82];
 export class Career{
  constructor(g){this.g=g;this.on=null;this.tmp=[]}
  get stage(){return Math.min(STG.length-1,save.d.stg||0)}
@@ -75,9 +75,9 @@ export class Career{
  challenge(c){const s=this.stage,n=near(c.X,c.Z);if(!n.r)return;const q=rp(n.r,n.s),d=q.tx*-Math.sin(c.yaw)+q.tz*-Math.cos(c.yaw)>0?1:-1;const back=rp(n.r,n.s-d*40);const P=wander(n.r,n.s,d,6500);if(!P)return;c.P=limitV(P,STG[s].lat);const j=proj(c.P,c.X,c.Z,0,0,20);c.q=j.q;c.o=clamp(j.o,-6,6);this.put(c);this.start({id:'out',s,t:'outrun',p:[500,1300,2800,5200,9000][s],w:[],laps:1},c);this.g.ui.toast(L('outS'),'gold',3200)}
  // ---- oyuncu ----
  pre(dt,inp){const c=this.on,g=this.g,p=g.p;if(c.cnt>0){const a=Math.ceil(c.cnt);c.cnt-=dt;if(a!==c.last){c.last=a;if(a>0&&a<4){g.ui.count(a);g.au.beep(false)}}p.rev=clamp((p.rev||0)+(inp.gas?dt*1.1:-dt*.9),.1,1);if(c.cnt<=0){g.ui.count(L('go2'));g.au.beep(true);if(c.t==='drag'){p.lch=p.rev>.5&&p.rev<.86?1:p.rev>=.86?-1:0;if(p.lch>0)g.ui.pop(L('launch'))}}p.v=0;return{...inp,gas:0,brake:0,steer:0,nitro:0,drift:0,hold:1}}if(c.done)return{...inp,gas:0,brake:p.v>3?.6:0,nitro:0,drift:0,steer:c.t==='drag'?0:inp.steer};return inp}
- drag(p,dt,inp){const g=this.g,c=this.on,P=c.P;let e=pos(P,p.q,p.o);if(p.lx!==undefined&&p._d){const dx=p.X-p.lx,dz=p.Z-p.lz;p.q+=dx*e.tx+dz*e.tz;p.o=clamp(p.o-dx*e.tz+dz*e.tx,-7,7)}p._d=1;p.inv=Math.max(0,(p.inv||0)-dt);const vm=p.vm*1.08,top=GT[p.dg]*vm;let r=p.v/top;if(!inp.hold){const sf=inp.drift||inp.up,sh=sf&&!p.sd;p.sd=!!sf;p.pf=Math.max(0,p.pf-dt);p.cut=Math.max(0,(p.cut||0)-dt);if(sh&&p.dg<5&&!c.done){if(r>.86&&r<1){p.pf=1.1;g.ui.pop(L('perfS'));g.au.tone&&g.au.tone(880,'sine',.09,.08)}else if(r<.62)g.ui.pop(L('early'));p.dg++;p.cut=.14;p.lim=0}
-   const nit=inp.nitro&&p.nitro>0&&!p.noN&&p.v>10&&(p.nOn||p.nitro>.08);p.nOn=nit;if(nit)p.nitro=Math.max(0,p.nitro-dt*.21/p.nk);let a=0;if(p.cut>0)a=-1;else if(r>=1){a=(1-r)*40-1;p.lim=(p.lim||0)+dt;if(!c.done&&Math.random()<dt*20)g.smoke(p,0,2.3,.4,2);if(p.lim>1&&p.dg<5){p.dg++;p.lim=0;p.cut=.3;p.hp=Math.max(20,p.hp-4)}}else{const tq=r<.5?lerp(.35,1,r/.5):1;a=inp.gas?p.acc*GM[p.dg]*1.02*tq*Math.max(.08,1-Math.pow(p.v/(vm*1.03),2))*(p.pf>0?1.16:1)*(p.v<16?(p.lch>0?1.25:p.lch<0?.72:1):1):-2-p.v*.03;if(nit)a+=8.5*Math.max(0,1-(p.v/(vm*1.12))**2)}if(inp.brake)a-=20*inp.brake;p.v=Math.max(0,p.v+a*dt);r=p.v/(GT[p.dg]*vm);p.a_=a}
-  p.st=lerp(p.st||0,inp.steer,1-Math.exp(-9*dt));p.o=clamp(p.o+p.st*5.6*Math.min(1,p.v/16)*dt,-6.8,6.8);p.q+=p.v*dt;e=pos(P,p.q,p.o,e);p.X=p.lx=e.x;p.Z=p.lz=e.z;p.ph=yawOf(e.tx,e.tz);p.yaw=p.ph-p.st*.05*Math.min(1,p.v/16);p.steer=-p.st*.2;p.psi=p.phi=0;p.drift=false;p.gear=p.dg+1;p.rev=inp.hold?p.rev:clamp(r,.12,1);p.gas=inp.gas;p.brake=inp.brake?1:.06;p.pitch=lerp(p.pitch||0,clamp((p.a_||0)*.0018,-.03,.02),1-Math.exp(-6*dt));p.roll=0;p.spin+=p.v*dt/.35;p.s+=p.v*dt;p.scr=0;p.offr=false;p.nr=near(p.X,p.Z);p.lo=undefined;c.sh=!inp.hold&&r>.86&&r<1&&p.dg<5;g.top=Math.max(g.top,p.v*3.6);g.roam.normal(p,1-Math.exp(-dt*16));if(p.v<18&&inp.gas&&!inp.hold&&Math.random()<dt*24)for(const w of[-.8,.8])g.smoke(p,w,1.4,.34)}
+ drag(p,dt,inp){const g=this.g,c=this.on,P=c.P;let e=pos(P,p.q,p.o);if(p.lx!==undefined&&p._d){const dx=p.X-p.lx,dz=p.Z-p.lz;p.q+=dx*e.tx+dz*e.tz;p.o=clamp(p.o-dx*e.tz+dz*e.tx,-7,7)}p._d=1;p.inv=Math.max(0,(p.inv||0)-dt);const vm=p.vm*1.08,top=GT[p.dg]*vm;let r=p.v/top;if(!inp.hold){const sf=inp.drift||inp.up,sh=sf&&!p.sd;p.sd=!!sf;p.pf=Math.max(0,p.pf-dt);p.cut=Math.max(0,(p.cut||0)-dt);if(sh&&p.dg<3&&!c.done){if(r>.86&&r<1){p.pf=1.1;g.ui.pop(L('perfS'));g.au.tone&&g.au.tone(880,'sine',.09,.08)}else if(r<.62)g.ui.pop(L('early'));p.dg++;p.cut=.14;p.lim=0}
+   const nit=inp.nitro&&p.nitro>0&&!p.noN&&p.v>10&&(p.nOn||p.nitro>.08);p.nOn=nit;if(nit)p.nitro=Math.max(0,p.nitro-dt*.21/p.nk);let a=0;if(p.cut>0)a=-1;else if(r>=1){a=(1-r)*40-1;p.lim=(p.lim||0)+dt;if(!c.done&&Math.random()<dt*20)g.smoke(p,0,2.3,.4,2);if(p.lim>1&&p.dg<3){p.dg++;p.lim=0;p.cut=.3;p.hp=Math.max(20,p.hp-4)}}else{const tq=r<.5?lerp(.35,1,r/.5):1;a=inp.gas?p.acc*GM[p.dg]*1.02*tq*Math.max(.08,1-Math.pow(p.v/(vm*1.03),2))*(p.pf>0?1.16:1)*(p.v<16?(p.lch>0?1.25:p.lch<0?.72:1):1):-2-p.v*.03;if(nit)a+=8.5*Math.max(0,1-(p.v/(vm*1.12))**2)}if(inp.brake)a-=20*inp.brake;p.v=Math.max(0,p.v+a*dt);r=p.v/(GT[p.dg]*vm);p.a_=a}
+  p.st=lerp(p.st||0,inp.steer,1-Math.exp(-9*dt));p.o=clamp(p.o+p.st*5.6*Math.min(1,p.v/16)*dt,-6.8,6.8);p.q+=p.v*dt;e=pos(P,p.q,p.o,e);p.X=p.lx=e.x;p.Z=p.lz=e.z;p.ph=yawOf(e.tx,e.tz);p.yaw=p.ph-p.st*.05*Math.min(1,p.v/16);p.steer=-p.st*.2;p.psi=p.phi=0;p.drift=false;p.gear=p.dg+1;p.rev=inp.hold?p.rev:clamp(r,.12,1);p.gas=inp.gas;p.brake=inp.brake?1:.06;p.pitch=lerp(p.pitch||0,clamp((p.a_||0)*.0018,-.03,.02),1-Math.exp(-6*dt));p.roll=0;p.spin+=p.v*dt/.35;p.s+=p.v*dt;p.scr=0;p.offr=false;p.nr=near(p.X,p.Z);p.lo=undefined;c.sh=!inp.hold&&r>.86&&r<1&&p.dg<3;g.top=Math.max(g.top,p.v*3.6);g.roam.normal(p,1-Math.exp(-dt*16));if(p.v<18&&inp.gas&&!inp.hold&&Math.random()<dt*24)for(const w of[-.8,.8])g.smoke(p,w,1.4,.34)}
  reset(){const g=this.g,p=g.p,c=this.on,e=pos(c.P,Math.max(4,p.q),0);g.roam.spawn(p,e.x,e.z,yawOf(e.tx,e.tz));p.inv=2;g.clearFx();c.off=0}
  line(){const c=this.on,p=this.g.p,P=c.P,o=[[p.X,p.Z]];const i0=Math.max(0,Math.floor(p.q/P.ds)+1),i1=Math.min(Math.floor(c.total/P.ds),i0+(P.closed?Math.min(P.N-6,300):300));for(let i=i0;i<=i1;i+=3){const k=P.closed?((i%P.N)+P.N)%P.N:Math.min(i,P.N-1);o.push([P.X[k],P.Z[k]])}this.g.roam.path=o}
  post(dt){const c=this.on,g=this.g,p=g.p,P=c.P;if(c.cnt<=0&&!c.done)c.time+=dt;if(c.t!=='drag'){const j=proj(P,p.X,p.Z,p.q,8,24);if(j.d<30){p.q=j.q;c.off=0}else{const w=proj(P,p.X,p.Z,p.q,30,110);if(w.d<16)p.q=w.q;c.off+=dt;if(c.off>1.2&&!c.done){if(!c.warn){c.warn=1;g.ui.toast(L('offP'),'red',2400)}}if(c.off>9){this.reset();c.warn=0}}if(c.off===0)c.warn=0}

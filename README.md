@@ -12,7 +12,7 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Serbest gezinti:** açık harita, GPS, benzinlik, tamirci, yarış noktaları, radarlar, 15 gizli taç
 - **Araba galerisi:** şimdilik kapalı, yakında açılacak
 - **Tam oyun kolu desteği:** menüler dahil, titreşim ve tuş ayarı
-- **Kariyer:** 500 dolar ve paslı bir Qulvaris 124 ile başla; açık haritada 5 bölüm, 30 sokak yarışı ve 5 patron
+- **Kariyer:** 500 dolar ve bir Qulvaris 251 ile başla; açık haritada 5 bölüm, 30 sokak yarışı ve 5 patron
 - **Sokak yarışları:** tur, sprint, drag (vites sende), drift, zamana karşı ve trafikte meydan okunan kapışmalar
 - **Dükkânlar:** galeri, ikinci el pazarı, boyacı, modifiyeci, performans atölyesi (motor, turbo, şanzıman, lastik, fren, hafifletme, nitro, gövde)
 - **İsimli harita:** 19 semt, 4 köprü, bir tünel; fener, liman, rüzgâr türbinleri, gözlemevi
@@ -34,6 +34,14 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Beş çete ve bölgeler:** patronu yenince bölge senin olur, yarış kazancın artar
 - **İtibar ve şehir şampiyonası:** beş çeteyi yenince açılan dört yarışlık kupa
 - **Aranma seviyesi:** kovalamaca uzadıkça artar, barikat ve helikopter gelir; dükkânlarda saklanılır
+- **4.2: Qulvaris 251:** eski adı 124. Passız, 4 vites, fabrika çıkışı en çok 140 km/sa, 0-100 yaklaşık 18 sn
+- **4.2:** iki satırlı arka plaka, krom çerçeveli sarı-kırmızı arka lambalar, geri vites lambası, direksiyonu çeviren sürücü, kokpitte eller
+- **4.2: sinyal:** Q sol, F sağ (kolda yön tuşu sol-sağ, dokunmatikte ok düğmeleri); direksiyon toplanınca söner
+- **4.2: çarpışma:** araçların ağırlığı, çarpma yönü ve hızı hesaplanır; hafif çarpan araç yola devam eder
+- **4.2: şehir:** yayalar, ağaçlar, trafik ışıkları, yaya geçitleri, kafeler, duraklar, banklar, büfeler, çatı panoları; trafik kırmızıda durur
+- **4.2: menü:** arkada şehirde giden araba, değişen gün ve hava; duraklatma ekranı aynı düzende. Kariyer doğrudan başlar, diğer modlar şimdilik kapalı
+- **4.2: kamera:** önden arkaya bakan yeni görünüm (C ile geçilir)
+- **4.2:** ağaçlar zemine oturur, dükkân ve istasyonlar düz yerlere taşındı
 - **4.1: motor sesi:** marş, tutuşma, rölanti, gaz, vites geçişi, egzoz patlaması ve kontak kapatma; hepsi oyunda hesaplanır, internetsiz çalışır
 - **4.1: yarışlar sırayla açılır:** haritada aynı anda en çok 3 yarış (kariyerde 2). Biten kaybolur, aynı türün sıradaki yarışı başka yerde çıkar
 - **4.1: yeni arayüz:** tek tasarım dili, garajda sekmeler, parçayı satın almadan arabada görme, parçaya göre dönen kamera
