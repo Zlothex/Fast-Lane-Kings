@@ -34,6 +34,10 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Beş çete ve bölgeler:** patronu yenince bölge senin olur, yarış kazancın artar
 - **İtibar ve şehir şampiyonası:** beş çeteyi yenince açılan dört yarışlık kupa
 - **Aranma seviyesi:** kovalamaca uzadıkça artar, barikat ve helikopter gelir; dükkânlarda saklanılır
+- **4.4: büyük şehir:** New York, İstanbul ve San Francisco karışımı tek şehir. Yaklaşık 25 km yol, 88 kavşak, 1400'den fazla bina: setli gökdelenler ve neon meydanı, büyük park, dik yokuşlarda renkli evler, cami, taş kule, boğaz, iki asma köprü, vapurlar, karşı yaka
+- **4.4: kaldırım:** araba bordürü aşamaz; yalnız dükkân ve benzinlik girişleri açık
+- **4.4: yayalar:** yaklaşan arabayı görünce kaçar, kırmızıda karşıya geçer; her birinin kıyafeti ve görünüşü farklı
+- **4.4:** şehirde sarı taksiler ve daha yoğun trafik
 - **4.3: üç araba:** Cingöz 124 (eski adı Qulvaris 251), MY ve JJ. Üçünün de kendi iç mekânı, kokpiti, göstergeleri ve sesi var; trafik ve rakipler de üçünü kullanır
 - **4.3: JJ:** yuvarlak hatlı coupe, bu oyun için sıfırdan modellendi (`tools/jj.py`)
 - **4.3: MY:** gövde modeli [VW Beetle 1969](https://sketchfab.com/3d-models/vw-beetle-1969-3d166ec739cb440984cbcd17608675e0), [Matej Ondra](https://sketchfab.com/mianted), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); sadeleştirildi, amblemler ve plakalar çıkarıldı, lambalar ve tamponlar değiştirildi. **Bu satır lisans gereği silinmemelidir**
