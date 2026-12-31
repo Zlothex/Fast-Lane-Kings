@@ -16,7 +16,7 @@ const PIC={gallery:x=>{x.beginPath();x.moveTo(-34,12);x.lineTo(-30,-3);x.quadrat
 const SHOP={used:['İKİNCİ EL','USED CARS','#23405e','#ffffff',0x23405e],paint:['BOYACI','PAINT SHOP','#f4f0ea','#b3121e',0xb3121e],mod:['MODİFİYECİ','CUSTOM SHOP','#2a1040','#ff8ad0',0x7a2a8a],perf:['PERFORMANS','PERFORMANCE','#0f1216','#ffc94a',0xe0a008]};
 // bir yapının aynı malzemeli parçalarını tek çizime indirir
 const fuse=o=>{const M_=new Map;for(const c of[...o.children]){if(!c.isMesh||c.isInstancedMesh||c.children.length)continue;const k=c.material.uuid+(c.castShadow?1:0)+(c.receiveShadow?1:0);(M_.get(k)||M_.set(k,[]).get(k)).push(c)}for(const L of M_.values()){if(L.length<2)continue;const G=L.map(c=>{c.updateMatrix();const g=(c.geometry.index?c.geometry.toNonIndexed():c.geometry.clone()).applyMatrix4(c.matrix);for(const k in g.attributes)if(!['position','normal','uv'].includes(k))g.deleteAttribute(k);return g}),m=new T.Mesh(mergeGeometries(G),L[0].material);m.castShadow=L[0].castShadow;m.receiveShadow=L[0].receiveShadow;for(const c of L){o.remove(c);c.geometry.dispose()}for(const g of G)g.dispose();o.add(m)}return o};
-// göreli kütle: 251 = 1
+// göreli kütle: Cingöz 124 = 1
 const MASS=c=>c.kind==='bus'?8:c.kind==='truck'?6:c.kind==='van'?1.9:c.kind==='police'?1.2:1;
 export class Roam{
  constructor(g){this.g=g;const q=this.q=g.q,W=g.world,G=this.G=new T.Group();g.scene.add(G);W.g.visible=false;this.col=[];this.mats=[];const own=m=>(this.mats.push(m),m);

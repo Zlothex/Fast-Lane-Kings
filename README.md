@@ -12,7 +12,7 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Serbest gezinti:** açık harita, GPS, benzinlik, tamirci, yarış noktaları, radarlar, 15 gizli taç
 - **Araba galerisi:** şimdilik kapalı, yakında açılacak
 - **Tam oyun kolu desteği:** menüler dahil, titreşim ve tuş ayarı
-- **Kariyer:** 500 dolar ve bir Qulvaris 251 ile başla; açık haritada 5 bölüm, 30 sokak yarışı ve 5 patron
+- **Kariyer:** 500 dolar ve bir Cingöz 124 ile başla; açık haritada 5 bölüm, 30 sokak yarışı ve 5 patron
 - **Sokak yarışları:** tur, sprint, drag (vites sende), drift, zamana karşı ve trafikte meydan okunan kapışmalar
 - **Dükkânlar:** galeri, ikinci el pazarı, boyacı, modifiyeci, performans atölyesi (motor, turbo, şanzıman, lastik, fren, hafifletme, nitro, gövde)
 - **İsimli harita:** 19 semt, 4 köprü, bir tünel; fener, liman, rüzgâr türbinleri, gözlemevi
@@ -34,6 +34,11 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Beş çete ve bölgeler:** patronu yenince bölge senin olur, yarış kazancın artar
 - **İtibar ve şehir şampiyonası:** beş çeteyi yenince açılan dört yarışlık kupa
 - **Aranma seviyesi:** kovalamaca uzadıkça artar, barikat ve helikopter gelir; dükkânlarda saklanılır
+- **4.3: üç araba:** Cingöz 124 (eski adı Qulvaris 251), MY ve JJ. Üçünün de kendi iç mekânı, kokpiti, göstergeleri ve sesi var; trafik ve rakipler de üçünü kullanır
+- **4.3: JJ:** yuvarlak hatlı coupe, bu oyun için sıfırdan modellendi (`tools/jj.py`)
+- **4.3: MY:** gövde modeli [VW Beetle 1969](https://sketchfab.com/3d-models/vw-beetle-1969-3d166ec739cb440984cbcd17608675e0), [Matej Ondra](https://sketchfab.com/mianted), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); sadeleştirildi, amblemler ve plakalar çıkarıldı, lambalar ve tamponlar değiştirildi. **Bu satır lisans gereği silinmemelidir**
+- **4.3: sürücü:** parmaklı, tırnaklı, direksiyonu kavrayan eller; yeni yüz, saç ve ceket (`tools/body.py`)
+- **4.3: araba galerisi açık:** üç araba, test sürüşü ve satın alma
 - **4.2: Qulvaris 251:** eski adı 124. Passız, 4 vites, fabrika çıkışı en çok 140 km/sa, 0-100 yaklaşık 18 sn
 - **4.2:** iki satırlı arka plaka, krom çerçeveli sarı-kırmızı arka lambalar, geri vites lambası, direksiyonu çeviren sürücü, kokpitte eller
 - **4.2: sinyal:** Q sol, F sağ (kolda yön tuşu sol-sağ, dokunmatikte ok düğmeleri); direksiyon toplanınca söner

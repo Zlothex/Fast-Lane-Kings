@@ -1,0 +1,18 @@
+// /tmp/kit ara dosyaları -> src/kits.bin (meshopt ile sıkıştırılmış, ayrıntı düzeyli). Sıra: tools/body.py, tools/jj.py, tools/my.py, bu dosya
+import fs from 'fs';const D=process.env.MO;const {MeshoptSimplifier:MS,MeshoptEncoder:ME}=await import(D+'/index.js');await MS.ready;await ME.ready;
+const rd=f=>{const b=fs.readFileSync(f);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)};
+const src=n=>({V:new Float32Array(rd(`/tmp/kit/${n}.v`)),I:new Uint32Array(rd(`/tmp/kit/${n}.i`))});
+const out=[],head={};let off=0;const push=u=>{const b=Buffer.from(u);out.push(b);const r=[off,b.length];off+=b.length;return r};
+const mk=(n,key,tris,err,drop=[],o={})=>{const{V,I}=src(n),N=V.length/8,P=new Float32Array(N*3),A=new Float32Array(N*4);for(let i=0;i<N;i++){P.set(V.subarray(i*8,i*8+3),i*3);A.set(V.subarray(i*8+3,i*8+7),i*4)}
+ let ix=I;if(o.weld){const mp=new Map,R=new Uint32Array(N),Q=o.weld;for(let i=0;i<N;i++){const k=[0,1,2].map(j=>Math.round(P[i*3+j]/Q)).join()+','+V[i*8+7]+','+[3,4,5].map(j=>Math.round(V[i*8+j]*o.nq||0)).join();const e=mp.get(k);if(e===undefined){mp.set(k,i);R[i]=i}else R[i]=e}const t=[];for(let i=0;i<I.length;i+=3){const a=R[I[i]],b=R[I[i+1]],c=R[I[i+2]];if(a!==b&&b!==c&&a!==c)t.push(a,b,c)}ix=Uint32Array.from(t)}if(drop.length){const s=new Set(drop),t=[],I=ix;for(let i=0;i<I.length;i+=3)if(!s.has(V[I[i]*8+7]))t.push(I[i],I[i+1],I[i+2]);ix=new Uint32Array(t)}
+ const w=o.nw??.35;let J,e;if(o.by){const g={};for(let i=0;i<ix.length;i+=3){const c=V[ix[i]*8+7];(g[c]=g[c]||[]).push(ix[i],ix[i+1],ix[i+2])}const l=[];e=err;for(const c in g){const t=Uint32Array.from(g[c]);const k=+c===0?o.by[0]:tris*3*(t.length/ix.length)*.6;let[r]=MS.simplifyWithAttributes(t,P,3,A,4,[w,w,w,0],null,Math.min(t.length,3*Math.round(k/3)),err,['ErrorAbsolute','Prune']);l.push(...r)}J=Uint32Array.from(l)}else [J,e]=MS.simplifyWithAttributes(ix,P,3,A,4,[w,w,w,o.aw??.10],null,Math.min(tris*3,ix.length),err,['ErrorAbsolute',...(o.prune?['Prune']:[])]);if(o.sloppy&&J.length>tris*3.6)[J]=MS.simplifySloppy(J,P,3,null,tris*3,.2);
+ J=new Uint32Array(J);const[re,nv]=ME.reorderMesh(J,true,true);const vp=new Int16Array(nv*4),vn=new Uint8Array(nv*4),S=o.s||2.4;const q=v=>Math.round(Math.max(-1,Math.min(1,v/S))*32767),d=v=>Math.round(v*127)&255;
+ for(let i=0;i<re.length;i++){const k=re[i];if(k===0xffffffff)continue;vp.set([q(P[i*3]),q(P[i*3+1]),q(P[i*3+2]),V[i*8+7]],k*4);vn.set([d(A[i*4]),d(A[i*4+1]),d(A[i*4+2]),Math.round(A[i*4+3]*255)],k*4)}
+ const e1=push(ME.encodeVertexBuffer(new Uint8Array(vp.buffer),nv,8)),e2=push(ME.encodeVertexBuffer(vn,nv,4)),e3=push(ME.encodeIndexBuffer(new Uint8Array(J.buffer),J.length,4));
+ (head[key]=head[key]||[]).push({v:nv,i:J.length,p:e1,n:e2,x:e3,s:S});console.log(key,nv,J.length/3,'hata',e.toFixed(4),((e1[1]+e2[1]+e3[1])/1024).toFixed(0)+' KB')};
+mk('my','my',34000,.004,[]);mk('my','my',5000,.016,[],{nw:.04,by:[5400]});mk('my','my',1900,.06,[11,19,20],{nw:.05,prune:1,sloppy:1});mk('mys','mys',1900,.002,[],{nw:.1});
+mk('jj','jj',54000,.0022,[],{weld:.0012});mk('jjl','jj',8000,.009,[],{nw:.08,prune:1,weld:.0025});mk('jj','jj',1900,.05,[11,10,19,20,12],{nw:.05,prune:1,sloppy:1});mk('jjs','jjs',5000,.002,[],{nw:.1});
+for(const k of['myw','jjw']){mk(k,k,4600,.003,[],{nw:.1,s:.5});mk(k,k,900,.02,[],{nw:.03,s:.5,prune:1,sloppy:1})}
+mk('hand','hand',4200,.0006,[],{s:.25,nw:.02});mk('hand','hand',420,.004,[],{s:.25,nw:.004});
+mk('drv','drv',5200,.003,[],{nw:.06});mk('drv','drv',700,.02,[],{nw:.02});
+const H=Buffer.from(JSON.stringify(head)),L=Buffer.alloc(4);L.writeUInt32LE(H.length);fs.writeFileSync('src/kits.bin',Buffer.concat([L,H,...out]));console.log((fs.statSync('src/kits.bin').size/1024|0)+' KB');
