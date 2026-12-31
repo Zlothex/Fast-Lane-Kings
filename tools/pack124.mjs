@@ -1,0 +1,23 @@
+// models/qulvaris-124.glb -> src/q124.bin (üç ayrıntı düzeyi, tekerlekler) + src/q124.webp, src/q124m.webp
+// Kullanım: npm i meshoptimizer (geçici bir klasöre), MO=/yol/node_modules/meshoptimizer node tools/pack124.mjs
+import fs from 'fs';
+const {MeshoptSimplifier:MS}=await import((process.env.MO||'meshoptimizer')+(process.env.MO?'/index.js':''));await MS.ready;
+const b=fs.readFileSync('models/qulvaris-124.glb'),n=b.readUInt32LE(12),j=JSON.parse(b.subarray(20,20+n)),o=28+n;
+const acc=i=>{const a=j.accessors[i],v=j.bufferViews[a.bufferView],c={SCALAR:1,VEC2:2,VEC3:3}[a.type],C={5126:Float32Array,5123:Uint16Array,5125:Uint32Array}[a.componentType],s=o+(v.byteOffset||0)+(a.byteOffset||0);return new C(b.buffer.slice(b.byteOffset+s,b.byteOffset+s+a.count*c*C.BYTES_PER_ELEMENT))};
+const mesh=m=>{const p=j.meshes[m].primitives[0],P=acc(p.attributes.POSITION);return{P,N:acc(p.attributes.NORMAL),U:p.attributes.TEXCOORD_0!==undefined?acc(p.attributes.TEXCOORD_0):null,I:p.indices!==undefined?Uint32Array.from(acc(p.indices)):Uint32Array.from({length:P.length/3},(_,i)=>i),mat:p.material}};
+// aynı köşeleri birleştir
+const weld=m=>{const M=new Map,P=[],N=[],U=[],r=[];const q=(v,k)=>Math.round(v*k);for(let i=0;i<m.P.length/3;i++){const p=m.P.subarray(i*3,i*3+3),n=m.N.subarray(i*3,i*3+3),u=m.U?m.U.subarray(i*2,i*2+2):[0,0];const k=[q(p[0],2e4),q(p[1],2e4),q(p[2],2e4),q(n[0],30),q(n[1],30),q(n[2],30),q(u[0],4e3),q(u[1],4e3)].join();let e=M.get(k);if(e===undefined){e=P.length/3;M.set(k,e);P.push(...p);N.push(...n);U.push(...u)}r.push(e)}return{...m,P:new Float32Array(P),N:new Float32Array(N),U:new Float32Array(U),I:m.I.map(i=>r[i])}};
+// arka lambalar gövdeye gömülür: kutu, arka yüzeyin eğimini izler ve dışarı yalnız çerçeve 7 mm taşar
+const LX=x=>-2.083+(x-.5)*.21,FACE=x=>-2.1835+Math.max(0,x-.473)*.21;
+const lampZ=(x,y,z)=>{const a=Math.abs(x);return LX(a)-.007+Math.max(0,z-FACE(a))*.9+(a>.72?(a-.72)*.35:0)};
+const sink=(m,all)=>{for(let i=0;i<m.P.length;i+=3){const x=m.P[i],y=m.P[i+1],z=m.P[i+2],a=Math.abs(x);if(z<-1.95&&(all||(a>.43&&a<.80&&y>.592&&y<.88)))m.P[i+2]=lampZ(x,y,z)}return m};
+const LAMP=new Set([9,10,11,12,13,14,15]);
+const parts=[];for(let i=0;i<18;i++){const m=weld(mesh(i));if(LAMP.has(m.mat))sink(m,true);if(m.mat===1)sink(m,false);parts.push(m)}
+const simp=(m,tris,err)=>{const c=m.I.length/3;if(c<=tris)return m.I;const w=m.mat===0?[.35,.35,.35,1.2,1.2]:[.25,.25,.25],k=w.length,A=new Float32Array(m.P.length/3*k);for(let i=0;i<m.P.length/3;i++){A.set(m.N.subarray(i*3,i*3+3),i*k);if(k>3)A.set(m.U.subarray(i*2,i*2+2),i*k+3)}let[I]=MS.simplifyWithAttributes(m.I,m.P,3,A,k,w,null,tris*3,err,['ErrorAbsolute']);if(I.length>tris*4.2&&m.mat!==0&&err>.01)[I]=MS.simplifySloppy(m.I,m.P,3,null,tris*3,err*2);return I};
+// [gövde, krom, gerisi oranı, hata, atılan malzemeler]
+const LV=[[14000,9000,1,.0012,[4,16]],[3600,1900,.4,.012,[4,11,13,14,15,16]],[900,260,.12,.05,[2,4,5,11,13,14,15,16,17]]];
+const out=[],head={lod:[],wheel:[]};let off=0;const push=a=>{const u=Buffer.from(a.buffer,a.byteOffset,a.byteLength);out.push(u);const r=off;off+=u.length;const p=(4-off%4)%4;if(p){out.push(Buffer.alloc(p));off+=p}return r};
+const pack=(list,flip)=>{const P=[],N=[],U=[],I=[];let nv=0;for(const[m,ix]of list){const mp=new Map;for(const i of ix){let e=mp.get(i);if(e===undefined){e=nv++;mp.set(i,e);const s=flip?-1:1,q=v=>Math.round(Math.max(-1,Math.min(1,v/2.4))*32767),d=v=>Math.round(v*127);P.push(q(m.P[i*3]*s),q(m.P[i*3+1]),q(m.P[i*3+2]*s),m.mat);N.push(d(m.N[i*3]*s),d(m.N[i*3+1]),d(m.N[i*3+2]*s),0);U.push(Math.round(Math.min(1,Math.max(0,m.U[i*2]))*65535),Math.round(Math.min(1,Math.max(0,m.U[i*2+1]))*65535))}I.push(e)}}return{v:nv,i:I.length,p:push(new Int16Array(P)),n:push(new Int8Array(N)),u:push(new Uint16Array(U)),x:push(nv>65535?new Uint32Array(I):new Uint16Array(I))}};
+for(const[B,K,r,e,drop]of LV){const l=[];for(const m of parts){if(drop.includes(m.mat))continue;const c=m.I.length/3;l.push([m,m.mat===16?m.I:simp(m,m.mat===0?B:m.mat===1?K:Math.max(8,c*r|0),m.mat===0?e*.8:e)])}const h=pack(l,true);head.lod.push(h);console.log('araba',h.v,'köşe',h.i/3,'üçgen',l.map(([m,i])=>m.mat+':'+i.length/3).join(' '))}
+for(const[k,e]of[[1,0],[.16,.02]]){const l=[];for(let i=36;i<42;i++){const m=weld(mesh(i));l.push([m,k===1?m.I:simp(m,Math.max(20,m.I.length/3*k|0),e)])}const h=pack(l,false);head.wheel.push(h);console.log('tekerlek',h.v,h.i/3)}
+const H=Buffer.from(JSON.stringify(head)),pad=(4-(H.length+4)%4)%4,L=Buffer.alloc(4);L.writeUInt32LE(H.length+pad);fs.writeFileSync('src/q124.bin',Buffer.concat([L,H,Buffer.alloc(pad,32),...out]));console.log((fs.statSync('src/q124.bin').size/1024|0)+' KB');

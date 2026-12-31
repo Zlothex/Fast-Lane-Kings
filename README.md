@@ -10,9 +10,9 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 ## İçindekiler
 
 - **Serbest gezinti:** açık harita, GPS, benzinlik, tamirci, yarış noktaları, radarlar, 15 gizli taç
-- **Araba galerisi:** salonda gez, incele, 90 saniye test sürüşü yap, satın al
+- **Araba galerisi:** şimdilik kapalı, yakında açılacak
 - **Tam oyun kolu desteği:** menüler dahil, titreşim ve tuş ayarı
-- **Kariyer:** 500 dolar ve paslı bir Hurda 84 ile başla; açık haritada 5 bölüm, 30 sokak yarışı ve 5 patron
+- **Kariyer:** 500 dolar ve paslı bir Qulvaris 124 ile başla; açık haritada 5 bölüm, 30 sokak yarışı ve 5 patron
 - **Sokak yarışları:** tur, sprint, drag (vites sende), drift, zamana karşı ve trafikte meydan okunan kapışmalar
 - **Dükkânlar:** galeri, ikinci el pazarı, boyacı, modifiyeci, performans atölyesi (motor, turbo, şanzıman, lastik, fren, hafifletme, nitro, gövde)
 - **İsimli harita:** 19 semt, 4 köprü, bir tünel; fener, liman, rüzgâr türbinleri, gözlemevi
@@ -34,6 +34,11 @@ Tarayıcıda çalışan 3D araba yarışı. PC'de klavye veya oyun kolu, telefon
 - **Beş çete ve bölgeler:** patronu yenince bölge senin olur, yarış kazancın artar
 - **İtibar ve şehir şampiyonası:** beş çeteyi yenince açılan dört yarışlık kupa
 - **Aranma seviyesi:** kovalamaca uzadıkça artar, barikat ve helikopter gelir; dükkânlarda saklanılır
+- **4.0: Qulvaris 124:** oyundaki tek araba artık bu; gerçek 3B model, kırmızı rozetli logo, şeffaf camlar ve iç mekân, B direği, alt aksam, egzoz dumanı, QULVARIS plaka
+- **4.0: kaporta modifiyesi:** kaput, tampon, şerit, egzoz, tavan ve far rengi
+- **4.0: arşiv:** diğer arabalar silinmedi. `src/data.js` içindeki `ACTIVE` listesine arabanın kimliği eklenince oyuna ve sahiplerinin garajına geri gelir. Galeriyi açmak için aynı dosyada `GALLERY=true`
+- **4.0: yeni QULVARIS introsu**
+- Araba modeli `models/qulvaris-124.glb`; oyun verisine çevirmek için `tools/pack124.mjs`
 - **3.3: yeni görünüm:** karanlık garaj stüdyosu, modern menüler ve ekranlar, gece daha koyu binalar ve daha çok yanan pencere, yağmurda koyu ıslak asfalt ve lamba yansımaları, daha sönük yarış halkaları
 - **3.3: dükkânlara içeri sürerek girilir** (modifiye, boya, performans, tamir)
 - **3.3: kazada tampon ve kaput kopar**, arabada da eksik görünür; tamirde geri gelir

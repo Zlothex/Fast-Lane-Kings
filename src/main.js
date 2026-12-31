@@ -1,6 +1,6 @@
 import {CRA,pathOf} from './career.js';import * as MAPX from './map.js';
-import {cheats} from './cheat.js';import {install} from './plus.js';import {crazy} from './crazy.js';import {Game} from './game.js';import {Audio_} from './audio.js';import {Input} from './input.js';import {UI,progress} from './ui.js';import {save,L,lang,CARS,EVX,BOSS} from './data.js';
-export const VERSION='3.3.0';
+import {cheats} from './cheat.js';import {install} from './plus.js';import {crazy} from './crazy.js';import {Game} from './game.js';import {texReady} from './q124.js';import {Audio_} from './audio.js';import {Input} from './input.js';import {UI,progress} from './ui.js';import {save,L,lang,CARS,EVX,BOSS} from './data.js';
+export const VERSION='4.0.0';
 const $=s=>document.querySelector(s);save.load();const cfg=save.d.cfg;lang.i=cfg.lang??((navigator.language||'tr').toLowerCase().startsWith('tr')?0:1);document.documentElement.lang=lang.i?'en':'tr';
 const touch=matchMedia('(pointer:coarse)').matches||/[?&]touch/.test(location.search);const load=$('#load');progress(1,L('load'));$('#rot p').textContent=L('rotate');
 function fatal(){load.classList.add('on','err');load.querySelector('p').textContent=L('nogl')}
@@ -8,7 +8,7 @@ function fatal(){load.classList.add('on','err');load.querySelector('p').textCont
 const mem=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return null}};const low=!!mem('flkr')||!!mem('flkb');
 function fail(e){console.error(e);load.classList.add('on','err');if(!mem('flkr')){mem('flkr','1');load.querySelector('p').textContent=L('ldR');setTimeout(()=>location.reload(),1200);return}load.querySelector('p').textContent=L('ldE');const b=$('#lr');b.textContent=L('ldB');b.style.display='';b.onclick=()=>location.reload()}
 const step=(v,i)=>{progress(v,L('ld')[i]);return new Promise(r=>setTimeout(r,25))};
-async function boot(){mem('flkb','1');await step(5,0);const au=new Audio_();au.vs=cfg.snd??.8;au.vm=cfg.mus??.5;const inp=new Input(cfg),ui=new UI;inp.touch=touch;let g;await step(15,1);{const t=document.createElement('canvas').getContext('webgl2');if(!t)return fatal();t.getExtension('WEBGL_lose_context')?.loseContext();g=new Game($('#c'),au,inp,ui)}
+async function boot(){mem('flkb','1');await step(5,0);const au=new Audio_();au.vs=cfg.snd??.8;au.vm=cfg.mus??.5;const inp=new Input(cfg),ui=new UI;inp.touch=touch;let g;await texReady();await step(15,1);{const t=document.createElement('canvas').getContext('webgl2');if(!t)return fatal();t.getExtension('WEBGL_lose_context')?.loseContext();g=new Game($('#c'),au,inp,ui)}
  ui.bind(g);cheats(g,ui,inp);install(g,ui,inp);crazy(g,ui,save);const auto=cfg.q==null;const q=low?0:cfg.q??(touch?((navigator.deviceMemory||4)>=8&&(navigator.hardwareConcurrency||4)>=8?1:0):(navigator.hardwareConcurrency||4)>=6?2:1);
  await step(35,2);g.setQ(q);await g.precompile();if(cfg.lv)g.lv=cfg.lv;g.preview=id=>{if(g.state!=='menu')return;const o=save.d.car;save.d.car=id;const c=g.p&&g.p.kind===id;g.makePlayer(330,-1.75);save.d.car=o};g.warm=()=>{const wk=g.mode+g.q+(g.show_?1:0);if(!(g.wk_=g.wk_||{})[wk]||g.wid!==g.world){if(g.wid!==g.world){g.wk_={};g.wid=g.world}g.wk_[wk]=1;g.prewarm()}if(g.state==='menu')g.camMenu(0);else g.camera(.016,{});g.pose(g.p);g.push();g.draw(0)};
  g.changeQ=v=>{if(v===g.q)return;ui.loading(()=>{const s=g.p.s;g.setQ(v);g.repaint();if(!g.p.w)g.world.update(s,true)}).then(()=>ui.again())};
@@ -26,5 +26,3 @@ if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname
 const go=()=>boot().catch(fail);
 // Önce QULVARIS introsu, bitince oyun yüklenir
 const QI=window.QulvarisIntro;if(!QI||/[?&]test/.test(location.search)){document.querySelector('#qv')?.remove();setTimeout(go,30)}else QI.bitince(()=>setTimeout(go,820));
-// intro ekranı oyun koluyla da geçilir
-const gpI=setInterval(()=>{const q=document.querySelector('#qv');if(!q){clearInterval(gpI);return}for(const p of navigator.getGamepads?.()||[])if(p&&p.buttons.some(b=>b.pressed)&&q.classList.contains('gate'))q.click()},80);

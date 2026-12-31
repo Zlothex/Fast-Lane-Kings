@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {clamp,lerp,canvasTex} from './util.js';
 import {roads,rp,near,route,baseH,yawOf,distr,U,OX,OY} from './map.js';
-import {CARS,L,lang,save,money} from './data.js';
+import {CARS,CAR,isLive,ONLY,L,lang,save,money} from './data.js';
 import {bonus,addRep} from './city.js';
 const m2=(x,y)=>[(x-OX)*U,(y-OY)*U];
 const mv=(a,b,d)=>a<b?Math.min(b,a+d):Math.max(b,a-d);
@@ -13,6 +13,7 @@ export const STG=[
  {n:['Şehir','City'],vm:252,acc:9.0,lat:12,cars:4,k:['coupe','muscle','suv','sedan','hatch']},
  {n:['Dağ ve çöl','Mountain and desert'],vm:290,acc:10.8,lat:13.5,cars:4,k:['rally','cabrio','muscle','electric','coupe']},
  {n:['Zirve','The summit'],vm:335,acc:12.6,lat:15,cars:5,k:['hyper','electric','cabrio','muscle','rally']}];
+if(ONLY)Object.assign(STG[4],{vm:306,acc:12});
 export const NEED=5;
 const R_=(s,i,t,p,w,o={})=>({id:'c'+s+i,s,t,p,w,laps:1,...o});
 export const CRA=[
@@ -54,7 +55,7 @@ export class Career{
  // ---- başlat ----
  start(d,rover){const g=this.g,R=g.roam,p=g.p,s=STG[d.s];this.stop();const P=rover?rover.P:limitV(pathOf(d),s.lat),t=d.t;this.on={d,t,P,time:0,dr:0,cnt:rover?0:3.99,last:9,fin:null,off:0,ord:[],lim:this.limits(d),end:0,total:rover?1e9:34+(P.closed?P.len*d.laps:P.len-34-16)};const c=this.on;g.cars=g.cars.filter(e=>e.type==='traffic'||e===rover);R.dest=null;R.bad=0;R.path=null;g.heat=0;g.drS=0;g.top=0;
   if(rover){rover.type='rival';rover.vm=s.vm/3.6*(.98+Math.random()*.06);rover.acc=s.acc;rover.sk=1;const j=proj(P,p.X,p.Z,rover.q,40,10);p.q=j.q}
-  else{const n=t==='cboss'?1:t==='sprint'||t==='circuit'?s.cars:t==='drag'?2:0,cl=['#1466b8','#e0a008','#c9ccd0','#0e7a6a','#d4501a','#4b1f7a'];const slot=t==='drag'?i=>[30,[-3.6,3.6,0][i]]:i=>[30-(i>>1)*8,i%2?3.1:-3.1];const me=t==='drag'?2:n;for(let i=0;i<n;i++){const[q,o]=slot(i),k=d.kind||(d.car&&CARS.find(e=>e.id===d.car).kind)||s.k[(i*2+d.id.charCodeAt(2))%s.k.length],b=t==='cboss'?1.045:1.0-.03*i;const e=g.car(k,0,0,0,{type:'rival',w:1,q,o,ot:o,P,X:0,Z:0,yaw:0,vm:s.vm/3.6*b*(t==='drag'?1.06:1),acc:s.acc*(t==='cboss'?1.07:1.02-.03*i),sk:b,col:new T.Color(d.col||(d.car?CARS.find(e=>e.id===d.car).color:cl[(i+d.id.charCodeAt(2))%6]))});this.put(e);R.normal(e,1);g.cars.push(e)}
+  else{const n=t==='cboss'?1:t==='sprint'||t==='circuit'?s.cars:t==='drag'?2:0,cl=['#1466b8','#e0a008','#c9ccd0','#0e7a6a','#d4501a','#4b1f7a'];const slot=t==='drag'?i=>[30,[-3.6,3.6,0][i]]:i=>[30-(i>>1)*8,i%2?3.1:-3.1];const me=t==='drag'?2:n;for(let i=0;i<n;i++){const[q,o]=slot(i),k=d.kind||(d.car&&CAR(d.car).kind)||s.k[(i*2+d.id.charCodeAt(2))%s.k.length],b=t==='cboss'?1.045:1.0-.03*i;const e=g.car(k,0,0,0,{type:'rival',w:1,q,o,ot:o,P,X:0,Z:0,yaw:0,vm:s.vm/3.6*b*(t==='drag'?1.06:1),acc:s.acc*(t==='cboss'?1.07:1.02-.03*i),sk:b,col:new T.Color(d.col||(d.car?CAR(d.car).color:cl[(i+d.id.charCodeAt(2))%6]))});this.put(e);R.normal(e,1);g.cars.push(e)}
    const[q,o]=slot(me),e=pos(P,q,o);R.spawn(p,e.x,e.z,yawOf(e.tx,e.tz));p.q=q;p.o=o;if(p.nitro!==undefined)p.nitro=p.noN?0:.5;p.hp=Math.max(p.hp,40);const a=pos(P,34,0);g.cars=g.cars.filter(e=>{if(e.type!=='traffic')return true;const j=proj(P,e.X,e.Z,60,20,40);return j.d>16&&Math.hypot(e.X-a.x,e.Z-a.z)>60});g.clearFx();
    const G=g.gates;const setG=(m,q)=>{const e=pos(P,q,0);m.position.set(e.x,baseH(e.x,e.z),e.z);m.rotation.y=yawOf(e.tx,e.tz);m.visible=true};setG(G[0],40);G[0].visible=!P.closed;setG(G[1],P.closed?34:c.total);this.boards(P);if(t==='drag'){p.dg=0;p.lch=0;p.pf=0}}
   this.rings();g.ui.prompt(null);g.ui.hud.classList.add('crc');g.ui.dragUi(t==='drag');R.camY=p.yaw;this.line()}
@@ -84,7 +85,7 @@ export class Career{
   const rv=g.cars.filter(e=>e.type==='rival');c.rank=1+c.ord.filter(e=>e!==p).length+rv.filter(e=>!e.fin&&e.q>p.q).length;c.n=rv.length+1;if(P.closed)c.lap=clamp(1+Math.floor((p.q-34)/P.len),1,c.d.laps);
   if(!c.done){if(c.t==='outrun'){const e=rv[0];if(e){const gp=p.q-e.q;c.gap=gp;if(gp>200)this.finish(1);else if(gp<-200)this.finish(2);else if(c.time>150||Math.max(p.q,e.q)>P.len-40)this.finish(gp>0?1:2)}else this.finish(1)}else if(p.q>=c.total){if(c.lim){if(c.t==='driftr'&&g.drS>25)c.dr+=Math.round(g.drS/10)*10;const v=c.t==='timer'?c.time:c.dr;let k=4;for(let i=2;i>=0;i--)if(c.t==='timer'?v<=c.lim[i]:v>=c.lim[i])k=i+1;this.finish(k)}else{c.ord.push(p);this.finish(c.ord.length)}}else if(c.t==='timer'&&c.time>c.lim[2]+20)this.finish(4)}
   else if((c.end-=dt)<0&&!c.shown){c.shown=1;g.au.quiet();g.hold();g.ui.show('cres',c.res)}}
- finish(k){const g=this.g,c=this.on,d=c.d,S=save.d;c.done=1;c.end=1.9;g.au.horn(false);const old=S.ev[d.id],r={d,k,time:c.time,dr:c.dr,top:g.top,n:c.n,t:c.t};let pay=d.p*([1,.5,.28,.08][k-1]??.05);if(c.t==='outrun'){pay=k===1?d.p:0;S.out=S.out||{};if(k===1)S.out[d.s]=(S.out[d.s]||0)+1;const o=S.out[d.s]||0;if(k===1&&o>2)pay*=.5}else{if(old&&old.k===1)pay*=.4;if(!old||k<old.k||(k===old.k&&(c.t==='driftr'?c.dr>(old.dr||0):c.time<old.t)))S.ev[d.id]={k,t:c.time,dr:c.dr}}r.cash=Math.round(pay*bonus()/10)*10;S.money+=r.cash;r.rep=addRep((c.t==='outrun'?(k===1?50:5):[100,70,50,25][k-1]??15)+(d.t==='cboss'&&k===1?150:0));g.stat('race',1);if(k<=3)g.stat('win',1);const o0=(S.stg||0);if(d.t==='cboss'&&k===1&&d.s===o0&&!(old&&old.k===1)){if(d.car&&!S.cars.includes(d.car)){S.cars.push(d.car);r.car=d.car}S.stg=Math.min(STG.length,o0+1);r.up=S.stg}else if(d.t!=='cboss'&&d.s===o0&&this.doneN(o0)>=NEED&&!(S.bm||{})[o0]){S.bm={...(S.bm||{}),[o0]:1};r.boss=1}save.put();c.res=r;g.ui.toast(k===1?L('win'):c.lim?(k<4?L('medal')[k-1]:L('medal')[3]):(lang.i?'P'+k:k+'. oldun'),k<=3?'gold':'red',1800)}
+ finish(k){const g=this.g,c=this.on,d=c.d,S=save.d;c.done=1;c.end=1.9;g.au.horn(false);const old=S.ev[d.id],r={d,k,time:c.time,dr:c.dr,top:g.top,n:c.n,t:c.t};let pay=d.p*([1,.5,.28,.08][k-1]??.05);if(c.t==='outrun'){pay=k===1?d.p:0;S.out=S.out||{};if(k===1)S.out[d.s]=(S.out[d.s]||0)+1;const o=S.out[d.s]||0;if(k===1&&o>2)pay*=.5}else{if(old&&old.k===1)pay*=.4;if(!old||k<old.k||(k===old.k&&(c.t==='driftr'?c.dr>(old.dr||0):c.time<old.t)))S.ev[d.id]={k,t:c.time,dr:c.dr}}r.cash=Math.round(pay*bonus()/10)*10;S.money+=r.cash;r.rep=addRep((c.t==='outrun'?(k===1?50:5):[100,70,50,25][k-1]??15)+(d.t==='cboss'&&k===1?150:0));g.stat('race',1);if(k<=3)g.stat('win',1);const o0=(S.stg||0);if(d.t==='cboss'&&k===1&&d.s===o0&&!(old&&old.k===1)){if(d.car&&isLive(d.car)){if(!S.cars.includes(d.car)){S.cars.push(d.car);r.car=d.car}}else if(d.car){r.bc=d.p;S.money+=r.bc}S.stg=Math.min(STG.length,o0+1);r.up=S.stg}else if(d.t!=='cboss'&&d.s===o0&&this.doneN(o0)>=NEED&&!(S.bm||{})[o0]){S.bm={...(S.bm||{}),[o0]:1};r.boss=1}save.put();c.res=r;g.ui.toast(k===1?L('win'):c.lim?(k<4?L('medal')[k-1]:L('medal')[3]):(lang.i?'P'+k:k+'. oldun'),k<=3?'gold':'red',1800)}
  // Usta'dan mesajlar
  say(i){const S=save.d;S.ms=S.ms||{};if(S.ms[i])return;S.ms[i]=1;save.put();this.g.ui.msg(L('usta'),L('um')[i])}
 }

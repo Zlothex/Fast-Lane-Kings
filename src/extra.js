@@ -4,12 +4,12 @@ import {clamp,lerp,rng,tab} from './util.js';
 import {carGeometry} from './cars.js';
 import {S,fogHook} from './sky.js';
 import {at,heading,LANES,dcy} from './track.js';
-import {CARS,EVX,BOSS,QUEST,L,lang,save,money,today} from './data.js';
+import {CARS,ONLY,EVX,BOSS,QUEST,L,lang,save,money,today} from './data.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const SC=new T.Vector3;const GK='flk1g';let GH=null;const ghosts=()=>{if(!GH)try{GH=JSON.parse(localStorage.getItem(GK))||{}}catch(e){GH={}}return GH};
 export const ghostDB=()=>ghosts(),ghostPut=()=>{try{localStorage.setItem(GK,JSON.stringify(ghosts()));return true}catch(e){return false}};
 export const cleared=()=>Object.values(save.d.ev).filter(e=>e&&e.k<=3).length;
-export const limits=o=>o.t==='time'?[o.len/60+5,o.len/53+7,o.len/45+9]:o.t==='drift'?[o.len*1.45,o.len*.9,o.len*.5].map(v=>Math.round(v/50)*50):o.t==='trap'?[1010,900,780]:o.t==='traf'?[14,9,4]:null;
+export const limits=o=>o.t==='time'?ONLY?[o.len/60+5,o.len/49+7,o.len/40+9]:[o.len/60+5,o.len/53+7,o.len/45+9]:o.t==='drift'?[o.len*1.45,o.len*.9,o.len*.5].map(v=>Math.round(v/50)*50):o.t==='trap'?ONLY?[980,800,600]:[1010,900,780]:o.t==='traf'?[14,9,4]:null;
 export class Extra{
  constructor(g){this.g=g;const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.6,...o});
   // helikopter

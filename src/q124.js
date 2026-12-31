@@ -1,0 +1,121 @@
+// Qulvaris 124: gerçek 3B model. Veriler tools/pack124.mjs ile models/qulvaris-124.glb dosyasından üretilir.
+import * as T from 'three';
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import {S,fogHook} from './sky.js';
+import bin from './q124.bin';import texB from './q124.webp';import texM from './q124m.webp';
+export const PLATE='QULVARIS',COLOR='#929977';
+// malzemeler: renk (doğrusal), metal, pürüz
+const PAL=[[.3,.33,.19,0,.5],[.79,.815,.84,1,.19],[.89,.9,.92,1,.18],[1,1,.9,0,.4],[.75,.8,.85,0,.1],[.84,.84,.81,0,.4],[.69,.195,0,0,.25],[.0086,.0091,.0103,0,.75],[.66,.0137,.0137,0,.22],[.0052,.0056,.0065,0,.35],[.745,.144,.0024,0,.14],[1,.434,.117,0,.3],[.44,.004,.006,0,.14],[1,.1,.068,0,.3],[1,.434,.117,0,.3],[1,.1,.068,0,.3],[1,1,1,0,.5],[.64,.67,.7,1,.2],
+ [.0103,.0103,.011,0,.92],[.485,.509,.539,.95,.28],[.32,.35,.38,.9,.35],[.266,.287,.314,.7,.45],[.32,.35,.38,.9,.35],[.32,.35,.38,.9,.35],[.32,.35,.38,.9,.35],
+ /*25 mat siyah*/[.012,.012,.012,0,.6],/*26 parlak siyah*/[.004,.004,.005,0,.06],/*27 çakar*/[.01,.01,.02,0,.06],
+ /*28 düz boya*/[1,1,1,0,.4],/*29 karbon*/[.02,.02,.022,.2,.3],/*30 iç döşeme*/[.028,.024,.02,0,.85],/*31 koltuk*/[.17,.075,.035,0,.55],/*32 alt aksam*/[.035,.034,.033,.4,.7],/*33 paslı boru*/[.13,.085,.06,.6,.6],/*34 krom boru*/[.62,.64,.66,1,.3]];
+let H=null,base=0;const AB=()=>{if(!H){const n=new DataView(bin.buffer,bin.byteOffset).getUint32(0,true);H=JSON.parse(new TextDecoder().decode(bin.subarray(4,4+n)));base=4+n}return H};
+const view=(o,n,C)=>new C(bin.slice(base+o,base+o+n*C.BYTES_PER_ELEMENT).buffer);
+const raw=e=>{const p=view(e.p,e.v*4,Int16Array),n=view(e.n,e.v*4,Int8Array),u=view(e.u,e.v*2,Uint16Array),I=view(e.x,e.i,e.v>65535?Uint32Array:Uint16Array);const P=new Float32Array(e.v*3),N=new Float32Array(e.v*3),U=new Float32Array(e.v*2),M=new Float32Array(e.v);for(let i=0;i<e.v;i++){for(let k=0;k<3;k++){P[i*3+k]=p[i*4+k]/32767*2.4;N[i*3+k]=n[i*4+k]/127}U[i*2]=u[i*2]/65535;U[i*2+1]=u[i*2+1]/65535;M[i]=p[i*4+3]}const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(N,3));g.setAttribute('uv',new T.BufferAttribute(U,2));g.setAttribute('aP',new T.BufferAttribute(M,1));g.setIndex(new T.BufferAttribute(I,1));return g};
+// l: 0 yakın plan, 1 rakip, 2 uzak
+export function geo124(l,mod={},pol){const G=[raw(AB().lod[l])],add=(g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{g.rotateZ(rz).rotateX(rx).rotateY(ry).translate(x,y,z);if(!g.index)g.setIndex([...Array(g.attributes.position.count).keys()]);const n=g.attributes.position.count;for(const k in g.attributes)if(!['position','normal','uv'].includes(k))g.deleteAttribute(k);g.setAttribute('aP',new T.BufferAttribute(new Float32Array(n).fill(m),1));G.push(g)};
+ const hi=l===0,rb=(w,h,d,m,x,y,z,r=.02,rx=0,ry=0)=>add(l<2?new RoundedBoxGeometry(w,h,d,hi?3:1,Math.min(r,w/2.1,h/2.1,d/2.1)):new T.BoxGeometry(w,h,d),m,x,y,z,rx,ry),cy=(r,L,m,x,y,z,rx=0,rz=0,r2=r,o)=>add(new T.CylinderGeometry(r,r2,L,hi?18:9,1,!!o),m,x,y,z,rx,0,rz);
+ const pipe=(p,r,m)=>add(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(a=>new T.Vector3(...a)),false,'catmullrom',.25),hi?40:16,r,hi?12:7),m);
+ // plakalar: önde tamponun ortasında, arkada bagaj kapağındaki yuvasında
+ const fz=mod.bump===2?-2.185:-2.272,fy=mod.bump===2?.40:.372;rb(.50,.128,.014,25,0,fy,fz,.01);add(new T.PlaneGeometry(.476,.108),16,0,fy,fz-.0085,0,Math.PI);
+ rb(.55,.18,.03,25,0,.598,2.155,.012);add(new T.PlaneGeometry(.49,.111),16,0,.612,2.1715);if(l<2)rb(.30,.024,.035,34,0,.692,2.168,.01);
+ // alt aksam: tava, akslar, diferansiyel, şaft, amortisörler, karter, depo
+ if(l<2){rb(1.46,.05,3.5,32,0,.262,.05);rb(.34,.10,.62,32,0,.205,-1.32,.04);rb(.62,.12,.42,32,-.32,.215,1.72,.05);
+  cy(.032,1.36,32,0,.30,1.24,0,Math.PI/2);add(new T.SphereGeometry(.105,hi?16:8,hi?12:6),32,0,.30,1.24);cy(.028,2.0,32,0,.262,.24,Math.PI/2);cy(.030,1.30,32,0,.245,-1.24,0,Math.PI/2);
+  for(const s of[1,-1]){rb(.05,.022,.95,32,s*.50,.235,1.24,.008);cy(.026,.30,32,s*.56,.34,1.33,.25);cy(.045,.20,32,s*.55,.34,-1.24);rb(.42,.028,.10,32,s*.40,.215,-1.20,.01);rb(.06,.09,1.7,32,s*.70,.225,0,.02);rb(.24,.19,.012,25,s*.735,.235,1.60,.004)}}
+ // egzoz
+ const ex=mod.exh||0;if(l<2){pipe([[-.12,.20,-1.0],[.10,.195,-.6],[.16,.19,.1],[.18,.20,.75]],.024,33);
+  if(ex===2){for(const s of[1,-1]){pipe([[s*.30,.21,-1.0],[s*.60,.20,-.85],[s*.86,.225,-.66],[s*.885,.225,.1],[s*.885,.225,.70],[s*.93,.225,.86]],.036,34)}}
+  else{pipe([[.18,.20,.7],[.22,.20,1.0],[.40,.20,1.24],[.44,.215,1.5]],.022,33);add(new T.CapsuleGeometry(.075,.36,4,hi?16:8).rotateX(Math.PI/2),33,.44,.22,1.72);if(ex===1){pipe([[.44,.22,1.85],[.44,.215,2.0],[.42,.225,2.30]],.034,34);pipe([[.44,.22,1.85],[.54,.215,2.0],[.53,.225,2.30]],.034,34);}else pipe([[.44,.22,1.85],[.45,.22,2.05],[.45,.235,2.16]],.022,33)}}
+ // iç mekân
+ if(l<2){rb(1.50,.03,2.5,30,0,.345,.25,.01);rb(1.50,.55,.04,30,0,.62,-.86,.01);rb(1.42,.17,.26,30,0,.83,-.66,.05);rb(.40,.07,.10,30,-.35,.93,-.60,.03);rb(1.18,.03,.52,30,0,.90,1.27,.01);rb(1.3,.6,.04,30,0,.62,1.40,.01);
+  for(const s of[1,-1]){rb(.50,.16,.52,31,s*.36,.52,.12,.06);rb(.48,.50,.13,31,s*.36,.80,.42,.055,.22);rb(.26,.14,.09,31,s*.36,1.09,.49,.04,.12)}
+  rb(1.22,.16,.50,31,0,.50,1.02,.06);rb(1.20,.44,.14,31,0,.76,1.28,.055,.25);
+  add(new T.TorusGeometry(.19,.013,hi?10:6,hi?36:18),25,-.36,.90,-.40,-.42);for(const a of[0,Math.PI])add(new T.BoxGeometry(.17,.022,.010).translate(.09,0,0),34,-.36,.90,-.40,-.42,0,a);cy(.035,.03,8,-.36,.90,-.39,Math.PI/2-.42);cy(.018,.34,25,-.36,.83,-.54,Math.PI/2-.42);cy(.012,.26,25,0,.55,-.12,.2);add(new T.SphereGeometry(.028,10,8),25,0,.69,-.10);rb(.22,.055,.02,25,0,1.245,-.40,.01);
+  for(const s of[1,-1]){rb(.02,.024,.14,34,s*.838,.755,.40,.008);const g=new T.BoxGeometry(.012,.262,.016);g.rotateZ(s*.19);add(g,34,s*.683,1.062,-.36)}}
+ // modifiye parçaları
+ const sp=mod.sp||0,k=mod.kit||0,hd=mod.hood||0,rf=mod.roof||0;
+ if(sp===1)rb(1.36,.035,.17,26,0,.957,2.0,.015,-.22);
+ if(sp>1){const big=sp===3,y=big?1.24:1.10,ws=new T.Shape();ws.moveTo(-.15,0);ws.quadraticCurveTo(-.05,.04,.15,.032);ws.lineTo(.15,.018);ws.quadraticCurveTo(-.05,.004,-.15,0);const W=big?1.62:1.46,g=new T.ExtrudeGeometry(ws,{depth:W,bevelEnabled:false,curveSegments:8});if(big)g.scale(1.3,1.2,1);g.rotateY(-Math.PI/2);g.translate(W/2,0,0);add(g,26,0,y,1.98);for(const s of[1,-1]){rb(.016,big?.2:.13,big?.42:.32,26,s*W/2,y+.01,1.99,.005);add(new T.BoxGeometry(.022,y-.9,.11),25,s*.46,(y+.92)/2,1.96,-.12)}}
+ if(k){rb(1.42,.05,.34,25,0,.21,-2.06,.015);rb(1.36,.05,.30,25,0,.235,2.02,.015,-.2);for(const s of[1,-1]){rb(.09,.11,1.72,25,s*.80,.215,0,.02);if(k>1)for(const z of[1.24,-1.24])add(new T.TorusGeometry(.355,.045,8,26,Math.PI),28,s*.835,.30,z,0,Math.PI/2)}}
+ if(hd===1){rb(.52,.10,.66,28,0,.915,-1.42,.045,-.03);rb(.44,.055,.03,25,0,.925,-1.75,.012)}
+ if(rf===2){for(const s of[1,-1]){rb(.03,.03,1.15,34,s*.50,1.475,.30,.01);for(const z of[-.15,.75])rb(.03,.10,.04,25,s*.52,1.43,z,.008)}for(let i=0;i<6;i++)cy(.011,1.0,34,0,1.475,-.22+i*.21,0,Math.PI/2)}
+ if(pol){rb(1.0,.09,.24,27,0,1.475,.38,.03);rb(.9,.05,.18,25,0,1.42,.38)}
+ return mergeGeometries(G)}
+// şeffaf camlar: gövdenin cam bölgesindeki üçgenler
+export function glassGeo(g){const P=g.attributes.position.array,A=g.attributes.aP.array,U=g.attributes.uv.array,I=g.index.array,o=[];for(let i=0;i<I.length;i+=3){const a=I[i],b=I[i+1],c=I[i+2];if(A[a]===0&&U[a*2+1]>.58&&U[a*2+1]<.79&&U[b*2+1]>.58&&U[c*2+1]>.58&&Math.max(P[a*3+1],P[b*3+1],P[c*3+1])>.9)o.push(a,b,c)}const q=new T.BufferGeometry();for(const k in g.attributes)q.setAttribute(k,g.attributes[k]);q.setIndex(o);return q}
+// tekerlek, oyundaki ortak tekerlek ölçüsünde (yarıçap .35)
+export function wheel124(hi){const g=raw(AB().wheel[hi?0:1]),n=g.attributes.position.count,c=new Float32Array(n*3),m=new Float32Array(n*2),a=g.attributes.aP.array;for(let i=0;i<n;i++){const p=PAL[a[i]];c.set(p.slice(0,3),i*3);m.set([p[3],p[4]],i*2)}g.scale(1,.35/.3,.35/.3);g.deleteAttribute('uv');g.deleteAttribute('aP');g.setAttribute('color',new T.BufferAttribute(c,3));g.setAttribute('aM',new T.BufferAttribute(m,2));return g}
+let TX=null;const tex=(src,srgb)=>{const t=new T.Texture(new Image);t.image.src=src;if(srgb)t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.anisotropy=8;return t};
+export const texReady=async()=>{if(!TX){TX=[tex(texB,1),tex(texM)];TX.p=Promise.all(TX.map(t=>t.image.decode().then(()=>{t.needsUpdate=true})))}await TX.p};
+// cam sınırları ölçüyle hesaplanır: ince ön direk, B direği, yuvarlatılmış köşeler (.5 = camın kenarı, altı fitil)
+const PILL=`float rr(float a,float b){return a<.06&&b<.06?.06-length(vec2(.06-a,.06-b)):min(a,b);}
+float gls(vec3 p){float z=-p.z,x=abs(p.x),y=p.y,w=.835-1.5*(y-.94);
+ float f=z>.2?min(rr(.584+.10*(y-.96)-x,min(1.312-y,(z-.40))),y-.935):-1.;
+ float r=z<-.8?min(rr(.522+.12*(y-.98)-x,min(1.312-y,-1.10-z)),y-.985):-1.;
+ float d=x>.56?min(rr((w-.10-z)*.56,1.284-y),min(rr((z+1.162-.93*(y-.94))*.73,1.284-y),y-.947)):-1.;d=min(d,abs(z+.569)-.044);
+ return .5+max(max(f,r),d)/.05;}`;
+// solid: cam delikli gövde (yakın), glass: yalnız cam
+export function mat124(plate,lite,pol,see,glass,ud){const m=lite||glass?new T.MeshStandardMaterial({envMapIntensity:glass?1.2:1.2,side:see?2:0,transparent:!!glass,depthWrite:!glass}):new T.MeshPhysicalMaterial({clearcoat:.5,clearcoatRoughness:.18,envMapIntensity:1.2,side:see?2:0});m.metalness=0;m.roughness=.5;
+ const u=m.userData=ud||{q124:1,mo:{value:new T.Vector4(0,0,0,0)},hl:{value:new T.Color(1,.93,.8)},fps:{value:0},plate:{value:plate},gl:{value:new T.Color(.012,.012,.012)},gt:{value:0},gm:{value:0},pe:{value:new T.Vector4(0,0,0,0)},ru:{value:1}};const C=PAL.map(p=>new T.Vector4(p[0],p[1],p[2],0)),R=PAL.map(p=>new T.Vector2(p[3],p[4]));const d=new T.Color(COLOR);
+ m.onBeforeCompile=s=>{fogHook(s);Object.assign(s.uniforms,{uFps:u.fps,uPl:u.plate,uGl:u.gl,uGt:u.gt,uGm:u.gm,uPe:u.pe,uRu:u.ru,uT:S.time,nt:S.nt,uTx:{value:TX[0]},uTm:{value:TX[1]},uC:{value:C},uR:{value:R},uDf:{value:d},uMo:u.mo,uHl:u.hl});
+  s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
+attribute float aP;attribute vec4 aL,aD,aX;uniform vec4 uC[${PAL.length}];uniform vec2 uR[${PAL.length}];varying vec3 vP,vK;varying vec2 vQ,vR;varying vec4 vL,vD2,vX;varying float vPt;float dn(vec3 p){return sin(p.x*7.+p.y*3.)*sin(p.y*9.+p.z*2.)*.5+sin(p.z*6.-p.x*4.)*.5;}`)
+  .replace('#include <begin_vertex>',`#include <begin_vertex>
+vP=position;vQ=uv;vL=aL;vD2=aD;vX=aX;vPt=aP;{int i=int(aP+.5);vK=uC[i].rgb;vR=uR[i];}{float zf=smoothstep(-.6,-2.1,position.z)*aD.x,zr=smoothstep(.6,2.1,position.z)*aD.y,xs=smoothstep(.45,.85,abs(position.x))*aD.z;float d=max(zf,max(zr,xs));float q=dn(position);transformed-=vec3(sign(position.x)*.07*xs,.05*zf*q+.03*zr*q,0.)*(.6+.6*q);transformed.z+=(.20*zf*(.7+.4*q)-.16*zr*(.7+.4*q))*smoothstep(.1,.5,position.y);if(aP<.5)transformed+=normal*d*q*.03;}`);
+  let f=s.fragmentShader;f=f.replace('#include <common>',`#include <common>
+varying vec3 vP,vK;varying vec2 vQ,vR;varying vec4 vL,vD2,vX;varying float vPt;uniform float uFps,uT,uGm,uGt,uRu;uniform vec4 uPe;uniform vec3 uGl,uDf,uHl;uniform vec4 uMo;uniform sampler2D uPl,nt,uTx,uTm;float mR=.5,mM=0.,mC=0.;vec3 mE=vec3(0.);float bx(float v,float a,float b){return step(a,v)*step(v,b);}
+${PILL}`)
+  .replace('#include <color_fragment>',`float pt=floor(vPt+.5),ax=abs(vP.x);vec3 pc=vec3(1.);
+#ifdef USE_INSTANCING_COLOR
+pc=vColor.rgb;
+#elif defined(USE_COLOR)
+pc=vColor.rgb;
+#endif
+${glass?`if(vQ.y>.79||vQ.y<.58||uFps>.5)discard;float gg=gls(vP);if(gg<.5)discard;
+ {float nv=abs(dot(normalize(vNormal),normalize(vViewPosition)));vec3 gc=mix(vec3(.012,.018,.020),uGl,uGt);diffuseColor=vec4(gc,mix(mix(.26,.72,uGt),.93,pow(1.-nv,3.)));mR=.06;mM=uGt*uGm;float di=clamp(vD2.w*.7*texture2D(nt,vP.zy*.7+vP.x).r,0.,.6);diffuseColor=mix(diffuseColor,vec4(.10,.085,.07,.8),di);}`:`
+float dec=0.;vec4 mo=uMo;if(vX.w>1.5)mo.z=max(mo.z,floor(vX.w*.5));float rw=mod(vX.w,2.);
+bool rub=pt<.5&&vQ.y>.951&&bx(vQ.x,.390,.468)>.5&&abs(vP.z)>2.07&&vP.y<.505&&vP.y>.335;bool bmp=rub||vP.y<.565&&(pt==1.||pt==7.||pt==16.||pt==6.);
+if(vX.x>.5&&vP.z<-2.02&&bmp)discard;if(vX.y>.5&&vP.z>1.95&&bmp)discard;
+if(uFps>.5&&vP.z>-1.02&&vP.z<1.72&&(vP.y>.5||pt==30.||pt==31.)&&ax<.86)discard;
+if(mo.y>1.5&&vP.y<.58&&(rub||pt==1.||pt==7.)&&abs(vP.z)>1.75)discard;
+if(pt<.5){
+ if(vP.z>1.92&&bx(ax,.462,.747)*bx(vP.y,.626,.846)>.5)discard;
+ vec2 dq=vQ;if(vQ.y<.58&&ax>.6){if(bx(vP.z,-.722,-.590)>.5)dq.x+=.026;else if(bx(vP.z,.53,.569)>.5)dq.x-=.009;}vec3 t=textureGrad(uTx,dq,dFdx(vQ),dFdy(vQ)).rgb,k=textureGrad(uTm,dq,dFdx(vQ),dFdy(vQ)).rgb;bool gh_=vQ.y>.58&&vQ.y<.79&&vP.y>.9;float ru=max(uRu,rw),cl=1.-ru;
+ ${see?'bool dk=(vQ.y<.58||(ax<.06&&vP.y<.96&&vQ.y<.62))&&vP.y>.80&&vP.z>-.86&&vP.z<1.46;if(dk&&ax<.70&&vP.z>-.74&&vP.z<1.42)discard;':''}
+ if(ax<.05&&abs(vP.z)>2.&&vP.y<.6){t=uDf;k=vec3(1.,0.,0.);}if(cl>.01&&!gh_){float lu=dot(t,vec3(.333)),ln=smoothstep(.020,.045,lu);t=mix(t,uDf*(.97+.06*texture2D(nt,vQ*3.).r),ln*cl);k.r=max(k.r,ln*cl);}vec3 tint=pc/uDf;${see?'if(dk&&ax<.705){t=vec3(.012);k=vec3(0.);}':''}bool gh=vQ.y>.58&&vQ.y<.79&&vP.y>.9;float gg=gh?gls(vP):0.;if(gh&&k.b>.02){t=uDf;k.r=1.;k.g=0.;}
+ ${pol?'vec3 pw=vec3(.80);float bs=bx(vP.y,.50,.62)*step(.6,ax)*bx(vP.z,-1.9,1.9);pw=mix(pw,vec3(.02,.07,.42),bs);t=mix(t,pw,max(k.r,k.g));':'t=mix(t,t*tint,mix(k.r,max(k.r,k.g),cl));'}
+ ${see?'if(gg>.5)discard;':''}
+ float pa=mix(k.r,max(k.r,k.g),cl);t=mix(t,uPe.rgb,uPe.a*pa*pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),1.3));
+ float rs=k.g*ru;mR=mix(mix(.6,roughness,pa),.92,rs);mM=metalness*pa;mC=pa*(1.-rs);
+ {float top=step(.80,vP.y)*step(.35,abs(normalize(cross(dFdx(vP),dFdy(vP))).y));
+ if(mo.z>.5&&mo.z<2.5&&top*bx(ax,.075,.235)>.5){t=mo.z<1.5?vec3(.82):vec3(.012);}
+ if(mo.z>2.5&&bx(vP.y,.30,.42)*step(.6,ax)*bx(vP.z,-1.95,1.9)>.5)t=vec3(.015);
+ if(mo.w>.5&&mo.w<1.5&&gh&&top>.5&&vP.y>1.24){t=vec3(.018)*(.8+.4*texture2D(nt,vP.xz*6.).g);mR=.7;mC=0.;}
+ float hz=bx(vP.z,-2.06,-1.02)*step(ax,.62)*step(.78,vP.y);if(mo.x>1.5&&hz>.5){if(mo.x<2.5){vec2 w=floor(vP.xz*70.);t=vec3(.012+.022*mod(w.x+w.y,2.));mR=.28;mC=1.;}else if(bx(vP.z,-1.72,-1.22)*bx(ax,.12,.42)*step(.5,fract(vP.z*14.))>.5){t=vec3(.006);mR=.8;mC=0.;}}}
+ // kapı boşlukları, B direği ve cam fitilleri
+ if(ax>.6&&!gh&&vP.y>.27){float w=fwidth(vP.z)*.7+.0032;float ln=(1.-smoothstep(w*.6,w,abs(vP.z+.722)))+(1.-smoothstep(w*.6,w,abs(vP.z-.569)));ln=max(ln,(1.-smoothstep(w*.6,w,abs(vP.y-.285)))*bx(vP.z,-.722,.569));t*=1.-.93*min(ln,1.);mC*=1.-min(ln,1.);}
+ 
+ ${see?'if(gh){float e=fwidth(gg)*.75,q=smoothstep(.16-e,.16+e,gg);t=mix(t,vec3(.010),q);mR=mix(mR,.6,q);mC*=1.-q;}':'if(gh&&gg>.16){float q=step(.5,gg);t=mix(vec3(.010),mix(vec3(.016,.022,.026),uGl,uGt),q);mR=mix(.6,.04,q);mM=uGt*uGm*q;mC=0.;}'}
+ if(vX.z>.5&&bx(vP.z,-2.05,-1.0)*step(ax,.66)*step(.78,vP.y)>.5){t=vec3(.02+.03*step(.5,fract(vP.z*9.)));mR=.7;mM=.3;mC=0.;}
+ {float dm=max(max(smoothstep(-.6,-2.,vP.z)*vD2.x,smoothstep(.6,2.,vP.z)*vD2.y),smoothstep(.5,.8,ax)*vD2.z);if(dm>.02){vec3 sc=texture2D(nt,vP.zy*vec2(.35,1.3)+vP.x).rgb;float q=smoothstep(.78-.42*dm,.84-.42*dm,sc.g+.2*(sc.b-.5));t=mix(t,vec3(.06),q*.85);mC*=1.-q;}}
+ {float di=clamp((.12+.88*vD2.w)*(1.-smoothstep(.15,.6+vD2.w*.9,vP.y))*(texture2D(nt,vP.zy*.5).r+vD2.w*.45)+vD2.w*.42*smoothstep(.35,.7,texture2D(nt,vP.zx*.33+vP.y).g),0.,.92);t=mix(t,vec3(.10,.085,.07),di);mR=mix(mR,.85,di);mC*=1.-di;mM*=1.-di;}
+ ${see?'if(!gl_FrontFacing){t=vP.y>.93?vec3(.30,.28,.24):vec3(.05,.035,.026);mR=.9;mM=0.;mC=0.;}':''}
+ diffuseColor.rgb=t;
+}else{diffuseColor.rgb=vK;mM=vR.x;mR=vR.y;
+ if(pt==16.){diffuseColor.rgb=texture2D(uPl,vQ).rgb*.8;}
+ else if(pt==2.)mE=uHl*1.1*vL.y;
+ else if(pt==3.)mE=uHl*(.15+6.5*vL.y*vL.y);
+ else if(pt==5.)mE=uHl*1.5*vL.y;
+ else if(pt==12.)mE=vec3(1.,.02,.012)*(.05+.35*vL.y+2.6*vL.x);
+ else if(pt==13.||pt==15.)mE=vec3(1.,.12,.06)*(.1+.8*vL.y+6.*vL.x);
+ else if(pt==6.||pt==10.||pt==11.||pt==14.)mE=vec3(1.,.36,.02)*(abs(vL.w)>.5&&vL.w*vP.x>0.?4.:.05);
+ else if(pt==27.){float ph=step(.5,fract(uT*2.6)),fl=step(.4,fract(uT*10.));mE=(vP.x<0.?vec3(1.,.02,.02)*ph:vec3(.02,.12,1.)*(1.-ph))*fl*9.*vL.z+(vP.x<0.?vec3(.25,0.,0.):vec3(0.,.02,.3))*.3;}
+ else if(pt==28.){diffuseColor.rgb=pc;mR=roughness;mM=metalness;mC=1.;}
+ if((pt==1.||pt==6.)&&mo.y>.5&&bmp&&pt==1.){diffuseColor.rgb=vec3(.014);mM=0.;mR=.45;}
+ if(pt==1.){float di=vD2.w*.55*texture2D(nt,vP.zy*.8+vP.x).r;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.085,.07),di);mR=mix(mR,.7,di);mM*=1.-di;}
+}`}`)
+  .replace('#include <roughnessmap_fragment>','float roughnessFactor=mR;').replace('#include <metalnessmap_fragment>','float metalnessFactor=mM;').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=mE;');
+  if(!lite&&!glass)f=f.replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nmaterial.clearcoat*=mC*(1.-.62*max(uRu,mod(vX.w,2.)));');s.fragmentShader=f};
+ m.customProgramCacheKey=()=>'q124'+(lite?1:0)+(pol?1:0)+(see?1:0)+(glass?1:0);return m}
