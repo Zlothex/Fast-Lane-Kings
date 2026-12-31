@@ -5080,7 +5080,7 @@ if(vX.x>.5&&vP.z<-2.02&&bmp)discard;
 if(uFps>.5&&vP.z>-1.02&&vP.z<1.72&&(vP.y>.5||pt==30.||pt==31.)&&ax<.86)discard;
 if(mo.y>1.5&&vP.y<.58&&(rub||pt==1.||pt==7.)&&abs(vP.z)>1.75)discard;
 if(pt<.5){
- if(vP.z>2.139&&ax<.31&&vP.y>.44&&vP.y<.70)discard;
+ if(vP.z>2.1312&&ax<.31&&vP.y>.44&&vP.y<.70)discard;
  if(vP.z>1.92&&bx(ax,.462,.747)*bx(vP.y,.626,.846)>.5)discard;
  vec2 dq=vQ;if(vQ.y<.58&&ax>.6){if(bx(vP.z,-.722,-.590)>.5)dq.x+=.026;else if(bx(vP.z,.53,.569)>.5)dq.x-=.009;}vec3 t=textureGrad(uTx,dq,dFdx(vQ),dFdy(vQ)).rgb,k=textureGrad(uTm,dq,dFdx(vQ),dFdy(vQ)).rgb;bool gh_=vQ.y>.58&&vQ.y<.79&&vP.y>.9;float ru=max(uRu,rw),cl=1.-ru;
  ${n?"bool dk=(vQ.y<.58||(ax<.06&&vP.y<.96&&vQ.y<.62))&&vP.y>.80&&vP.z>-.86&&vP.z<1.46;if(dk&&ax<.70&&vP.z>-.74&&vP.z<1.42)discard;":""}
